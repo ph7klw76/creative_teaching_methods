@@ -56,16 +56,27 @@ Select a resource title for the original material or the last column for a short
 
 ### Course design
 
+**[Build a university physics course with Codex](docs/interactive-physics-course.md)** · [Customise the AI prompt](https://ph7klw76.github.io/creative_teaching_methods/#university-physics-course) · [Download the skill (ZIP)](https://ph7klw76.github.io/creative_teaching_methods/university-physics-course.zip)
+
+Start with your syllabus and one prediction students should be able to defend. The [full skill instructions](.agents/skills/university-physics-course/SKILL.md) connect the course plan to a tested Python model, narrated lessons, H5P questions and a JupyterLite lab.
+
+<details>
+<summary>Copy the original AI prompt</summary>
+
+```text
+Use $university-physics-course to build or upgrade my university physics course using validated Python and Manim, local narration, a synchronized Remotion video workflow, integrated H5P and an executable JupyterLite lab; publish and verify the course when I request it.
+```
+
+Add your topic, student level, prerequisites, duration, source files and learning outcomes. The [course guide](docs/interactive-physics-course.md) includes a worked example and a checklist for reviewing the result.
+
+</details>
+
 | Resource | Classroom use | On the site |
 | --- | --- | --- |
 | [Teaching difficult physics](teachingdifficultsubject.md) | Break an advanced quantum mechanics problem into steps students can practise. | [Essay ↗](https://ph7klw76.github.io/creative_teaching_methods/#quantum-mechanics) |
 | [From lecture notes to slides](AI_LectureNotes.md) | Follow a smart materials course from an initial reading list to a narrated slide deck. | [Tutorial ↗](https://ph7klw76.github.io/creative_teaching_methods/#lecture-notes) |
 | [AI in undergraduate physics](physics_teaching.md) | Compare approaches to tutoring, feedback and assessment across a physics course. | [Review ↗](https://ph7klw76.github.io/creative_teaching_methods/#ai-in-physics) |
 | [OpenAI Academy](https://academy.openai.com/) | Explore professional learning resources and bring an example to a teaching discussion. | [Community ↗](https://ph7klw76.github.io/creative_teaching_methods/#academy) |
-
-### Build an interactive lecture
-
-Follow the [University Physics Course guide](docs/interactive-physics-course.md) to combine a video, H5P questions and a JupyterLite lab. The [SIF3008 band-folding lecture](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/) shows how the pieces fit together.
 
 ## Using the materials
 

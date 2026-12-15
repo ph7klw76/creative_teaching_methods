@@ -8,8 +8,6 @@ Use Lumi, a genuine H5P authoring host or its compatible open-source server/expo
 
 Derive assessment timing and review targets from the authoritative final timeline. Give incorrect choices meaningful scientific feedback and an appropriate review path. Check the combined question/overall/adaptivity feedback for accidental duplication. Test scoring, retries and return from remediation using the real controls; native Interactive Video adaptivity may reset a question automatically when returning from review instead of exposing the standalone Retry button.
 
-When a lecture uses a new narration take, rebuild caption cues and assess question and review times against the finished WAV and its measured alignment. Export SRT/VTT and H5P timings from the same final manifest. In real playback, check that captions follow the revised speech, questions appear during their reasoning holds, and review links land on the intended explanation in the current edition.
-
 Mobile interactions may open through a question launcher and render review/continue actions as accessible icons. Locate their semantic role/name or documented control class rather than relying only on visible text. Verify the actual behavior on phone-sized screens, including scroll, modal closure, fullscreen and returning to playback.
 
 Exercise the final concept Summary through all its statements, score and continuation. Opening a button or submitting earlier questions does not test Summary rendering. Standalone HTML practice is separate from authenticated LMS reporting; test the latter only in a destination the user authorized.

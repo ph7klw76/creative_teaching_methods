@@ -89,7 +89,16 @@ ol { padding-left:24px }
 li { padding-left:6px; margin:10px 0 }
 li::marker { font-weight:bold; color:var(--blue) }
 .prompt,.picker { padding:20px; border-radius:10px; margin:22px 0; background:#f1f5ff }
-.prompt p { margin:0 0 14px; user-select:all }
+.prompt p { margin:0 0 14px; user-select:all; white-space:pre-wrap }
+.choices { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 }
+.choices button { padding:0 12px; font-size:14px; min-height:39px }
+.choices [aria-pressed=true] { color:var(--blue); background:#edf1ff; border-color:var(--blue) }
+.brief { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px }
+.brief label { font-weight:600; font-size:14px }
+.brief > :not(:is(:nth-child(2),:nth-child(3))) { grid-column:1/-1 }
+.brief input,.brief textarea { display:block; margin:5px 0 0; border:1px solid #b7bed0; border-radius:7px; padding:9px; font-size:16px; font-weight:400 }
+.brief input:focus-visible { outline:2px solid var(--blue) !important; outline-offset:1px }
+@media(max-width:500px) { .brief { grid-template-columns:1fr } }
 .prompt button { background:white; min-height:37px }
 #detail .button { margin:14px 8px 0 0 }
 .picker label { font-weight:600 }

@@ -8,7 +8,7 @@ Read for a new lecture render or a substantial video upgrade. Adapt paths and co
 |---|---|
 | Canonical Python model | Equations, constants, physical plots and independent checks |
 | Lesson/narration source | Scientific narrative, spoken notation and learning outcomes |
-| Finished narration WAV and alignment | Measured utterance durations, reasoning holds and word cues for the final timeline |
+| Measured timeline/alignment | Actual utterance durations, reasoning holds and word beats |
 | Manim | Scientifically correct animation intermediates |
 | Event manifest | Source/final frame mapping and all downstream publication times |
 | React/TypeScript composition | Typography, equation reveals, transitions, prediction cards and layout |
@@ -18,29 +18,9 @@ Inspect local masters before regenerating them. Record media filenames, sizes an
 
 Use a separate dependency environment when neural speech, Manim and production dependencies conflict. Pin a tested Remotion/React/TypeScript combination and lock transitive dependencies. Confirm the actual supported media, renderer and caption APIs from installed code and official documentation. For example, use `Video` from `@remotion/media` when supported by the selected version. Do not copy a historical version or API blindly.
 
-Remotion licensing is version- and producer-dependent. Read the installed license and current official terms for that version/use. Record the eligibility basis and relevant notices; do not infer institutional eligibility from an individual case or describe the dependency as unrestricted open source. Continue independent work while a required eligibility answer is pending, within what that license permits.
+Remotion licensing is version- and producer-dependent. Read the installed license and current official terms for that version/use. Record the eligibility basis and relevant notices; do not infer institutional eligibility from an individual case or describe the dependency as unrestricted open source. Continue independent work while a required eligibility answer is pending, within what that license permits. The historical course used Remotion 4.0.540 with confirmed individual eligibility; that is provenance, not a universal default.
 
 Resolve a stated strict open-source constraint if it conflicts with Remotion's actual license. Zero-cost eligibility and libre/OSI licensing are different questions. If the user explicitly requests both incompatible conditions, explain the conflict and ask which production approach they prefer; do not purchase a license or silently replace the requested workflow.
-
-## Default English narration
-
-Use the Apache 2.0 ZONOS3-Mini weights and **Jett**, the energetic English preset (`Jett_en-energetic_M_1`). Aim for crisp articulation at a measured pace, with extra energy on the question or result. [Model card](https://huggingface.co/Zyphra/ZONOS3-Mini) · [Preset list](https://huggingface.co/Zyphra/ZONOS3-Mini/blob/main/gguf/voices/README.md)
-
-**WebGPU.** Open the local playground in a WebGPU-capable browser. Reuse the profile that holds the [downloaded weights](#reuse-the-downloaded-webgpu-weights) when available. In **Cast**, select **Jett → Keep as is**, leave **Pace** at its default, and set **Liveliness** to **+3**. Confirm the connection panel says the engine runs in this browser on the graphics card. Render a representative passage with **Speak** and use **Export A as WAV**. For a script, save this voice to the cast and assign it to the lines in **Direct**. Verify the exported WAV before using it as a narration master. [Local playground](https://zyphra.com/zonos3-mini/localplayground) · [Studio workflow](https://github.com/Zyphra/ZONOS3-Mini/blob/main/docs/guide.md#zonos-voice-studio)
-
-**CUDA batch generation.** Use Zyphra's CUDA-enabled GGML `zonos3-server` for native batch synthesis. Reuse the project's recorded local model directory and pinned revision when present. Point the server at the local GGUF backbone with its compatible decoder and steering bundle (`steer.gguf`), and start it with `--gpu` and `--tts-default-voices-dir` pointing to the local bundled voices root. Verify the startup log names the CUDA backend and intended GPU, since `--gpu` can fall back to CPU. Resolve Jett through `GET /v2/speakers` and confirm the liveliness direction in `GET /v2/controls`. For each stable utterance ID, send its speech text to the local `POST /v2/generate` endpoint with Jett's ID in `speaker_embedding_id`, `speaker_mode: "reference"`, `controls: {"expressive.expressive": 3}` with the documented steering bundle, `stream: false`, `format: "wav"`, and a recorded seed. Leave pace at default and audition a take before queuing the lecture. [Native GPU server and API](https://github.com/Zyphra/ZONOS3-Mini/blob/main/servers/ggml/README.md)
-
-Keep equations and eponyms in canonical form in the lesson and captions. In the speech input, expand symbols into spoken forms such as “omega times tau” for `ωτ`. If a name still needs correction, use a reviewed phonetic respelling in the playground. For explicit IPA, use a compatible checkpoint and verify the runtime advertises pronunciation input before adding phoneme tokens. Record the GPU and backend, runtime version or browser bundle, model revision and hashes when available, voice ID, controls, pronunciation substitutions, and seed where supported. [Pronunciation input](https://github.com/Zyphra/ZONOS3-Mini/blob/main/docs/guide.md#pronunciation-input-phoneme-tokens)
-
-### Reuse the downloaded WebGPU weights
-
-The local playground downloads the compatible backbone weights and ZAC audio codec on first use and caches them in the browser. Retain the site data and return to the same URL, browser profile and browser partition for retakes. If Studio starts downloading the model unexpectedly, check that the same profile is in use and inspect Cache Storage for the playground origin using the browser’s application tools. Restore missing or incompatible assets from the official release and reuse them on later runs. The playground can still need network access for its page and manifests while reusing cached model files. [WebGPU setup](https://github.com/Zyphra/ZONOS3-Mini/blob/main/servers/web/README.md#build-and-run)
-
-If a project already has a narration master, keep the original voice and settings for matching retakes when available. Use speaker-approved reference audio for a requested personal voice and keep that audio, its transcript and any embeddings out of shared assets.
-
-## Narration timing and review
-
-Use stable utterance IDs and keep the canonical script distinct from TTS spellings. Cache reusable takes by the spoken text, pronunciation, model and voice, generation settings and seed where supported. Keep personal-voice approval and reference provenance in private production records when applicable. Listen to a representative excerpt when possible and screen for omissions and mispronunciations with local ASR and alignment. Retain unchanged takes, regenerate the affected paragraphs and listen across joins. Assemble the continuous WAV with measured speech and deliberate holds. Align the canonical caption text locally to that finished WAV, which supplies the speech timing for Manim and the Remotion event manifest. Record actual measurements and review methods, and describe the narration as locally synthesized in delivery notes.
 
 ## Manifest and editorial mapping
 
@@ -57,8 +37,6 @@ A practical manifest stores:
 Frames are the editing clock. Retain measured sub-frame speech/caption precision where appropriate; document quantization and display rounding. Rounded YouTube chapter labels need not equal a precise frame seek, but must not become a separate manually maintained clock.
 
 In preserve mode, freeze the original scene starts, duration and assessment/review schedule. Verify contiguous coverage, no missing narration, captions in bounds, intended non-overlap and question-before-answer ordering. Do not expose a correct option during a prediction hold through an unrelated overlay. Reuse ASR/alignment for spoken-word highlights, allowing reviewed scientific aliases without changing caption spelling.
-
-A replacement voice can change speech duration. Keep the original frame schedule if the measured takes fit with the intended teaching pauses intact. When they cannot fit, revise the spoken phrasing or use the recut workflow for timing changes within scope. Align every changed take to the finished WAV before updating downstream cues.
 
 A recut needs an explicit mapping that accounts for trims, inserts, holds and speed changes. Map source utterance/visual events into final frames, generate a new baseline deliberately, and regenerate every dependent export. Otherwise refuse unexplained duration/scene drift. A verifier that compares a schedule with a duplicate of itself adds little evidence: probe the actual file and inspect important decoded boundaries too.
 

@@ -24,7 +24,7 @@ const icon = key => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 const tag = item => `<div class="tag" data-icon="${item.icon}">${icon(item.icon)}${item.category}</div>`;
 const url = file => file.startsWith('https://') ? file :
-  'https://github.com/ph7klw76/creative_teaching_methods/blob/main/' + encodeURIComponent(file);
+  'https://github.com/ph7klw76/creative_teaching_methods/blob/main/' + file.split('/').map(encodeURIComponent).join('/');
 
 const storageKey = 'creative-teaching.saved.v1';
 let saved = new Set();
@@ -114,6 +114,39 @@ function setupPicker() {
   };
 }
 
+function setupCourse(item) {
+  $('#activity').append($('#course-tools').content.cloneNode(true));
+  $('.prompt').before($('#course-form').content.cloneNode(true));
+  const [original, customise] = document.querySelectorAll('.choices button');
+  const brief = $('.brief');
+  const field = name => brief.querySelector('[name="' + name + '"]').value.trim() || '[' + name + ']';
+  function refresh() {
+    const extra = brief.hidden ? '' : `
+
+Course topic: ${field('topic')}
+Student level: ${field('level')}
+Duration: ${field('duration')}
+Prerequisites: ${field('prior')}.
+Use these materials: ${field('sources')}.
+Learning outcome: ${field('outcome')}
+
+Map each week to a student prediction, an activity, feedback and evidence of understanding. Start with one pilot lesson. State assumptions and units, check the Python model independently and use the same comparison in the visuals, H5P questions and notebook. End with an unfamiliar case for students to explain.
+
+Give me a local preview, editable sources and the checks you actually ran. Flag missing inputs. Keep this draft local until I request publication.`;
+    $('.prompt p').textContent = item.prompt + extra;
+    $('#copy').textContent = 'Copy prompt';
+  }
+  function select(custom) {
+    original.setAttribute('aria-pressed', !custom);
+    customise.setAttribute('aria-pressed', custom);
+    brief.hidden = !custom;
+    refresh();
+  }
+  original.onclick = () => select(false);
+  customise.onclick = () => select(true);
+  brief.oninput = refresh;
+}
+
 const modal = $('dialog');
 const detail = $('#detail');
 const baseTitle = document.title;
@@ -126,14 +159,14 @@ function renderRoute() {
     detail.innerHTML = `${tag(item)}<h2 id="detail-title">${item.title}</h2>
       <p>${item.summary}</p>
       <div id="activity"></div>
-      <h3>Try it in class</h3>
+      <h3>${item.heading || 'Try it in class'}</h3>
       <ol>${item.steps.map(step => `<li>${step}</li>`).join('')}</ol>
       ${item.prompt ? '<div class="prompt"><p>' + item.prompt + '</p><button id="copy">Copy prompt</button></div>' : ''}
       ${item.links.map(([name, file], i) => `<a class="button ${i ? '' : 'primary'}" href="${url(file)}" target="_blank" rel="noopener noreferrer">${name} ${icon('out')}</a>`).join('')}`;
     if (item.prompt) $('#copy').onclick = async e => {
       const button = e.currentTarget;
       try {
-        await navigator.clipboard.writeText(item.prompt);
+        await navigator.clipboard.writeText($('.prompt p').textContent);
         button.textContent = 'Copied!';
       } catch {
         window.getSelection().selectAllChildren($('.prompt p'));
@@ -141,6 +174,7 @@ function renderRoute() {
       }
     };
     if (item.id === 'name-picker') setupPicker();
+    if (item.id === 'university-physics-course') setupCourse(item);
   } else {
     modal.close();
     detail.replaceChildren();

@@ -1,4 +1,4 @@
 interface:
   display_name: "University Physics Course Builder"
-  short_description: "Build physics courses with Remotion and GPU narration"
-  default_prompt: "Use $university-physics-course to build or upgrade my physics course with validated Python and Manim, local GPU narration with ZONOS3-Mini Jett, synchronized Remotion video and H5P, and an executable JupyterLite lab. Publish and verify the course when I request it."
+  short_description: "Create verified physics courses with Remotion and H5P"
+  default_prompt: "Use $university-physics-course to build or upgrade my university physics course using validated Python and Manim, local narration, a synchronized Remotion video workflow, integrated H5P and an executable JupyterLite lab; publish and verify the course when I request it."

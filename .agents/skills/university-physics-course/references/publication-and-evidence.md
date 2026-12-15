@@ -22,8 +22,6 @@ For a substantial upgrade, use a reviewable feature branch and relevant CI. Pres
 
 Review an explicit publication allowlist in addition to ignore rules. Include editable source, locks, licenses, activities, native packages, necessary small assets, build instructions and selected evidence. Exclude masters, models, caches, environments, secrets, private sources and learner records. Prune dependency/cache directories when enumerating files rather than traversing enormous trees unnecessarily.
 
-Keep voice approval records, reference audio and its transcript, speaker profiles, embeddings, prompts, synthesis jobs and logs, and raw takes in private storage. Before a requested publication, inspect the generated site and packages as well as the repository for those materials and private paths. Use the publication scope to determine where the finished narrated video and course captions may be shared.
-
 Use checked expected heads when updating refs or merging. Inspect changed remote heads before retrying; do not overwrite user changes or force-push to solve ordinary conflicts. Prefer the service's available authorized tools. If a permission or automatic approval check rejects a boundary crossing, do not repeat it through a different tool; finish unaffected work and report the concrete remaining requirement and stated reason.
 
 Configure GitHub Pages with the proper repository prefix and supported Actions permissions/OIDC. Monitor the actual pushed/merged revision, not an older successful run. Verify build, deploy and post-deploy jobs. A build failure requires diagnosis and a targeted fix rather than disabling meaningful checks.
@@ -42,8 +40,6 @@ A machine-readable report should identify:
 - Desktop and public browser notebook execution, scientific values, errors and plot results.
 - CI startup-only versus real streaming, with separate local-MP4 and YouTube evidence.
 - Actual publication/merge status, successful workflow, served-source comparison and remaining manual actions.
-
-For synthesized narration, record the engine version, voice ID and revision, model and config hashes, and voice license and provenance. For an authorized personal voice, keep consent and reference provenance in private production records. In shared evidence, identify locally synthesized narration and report the finished media hash, timing and audio checks, and the listening or automated review actually performed.
 
 Do not reuse a prior course's test counts, loudness, timestamps, outputs or green status. A render verifier must distinguish a prepared manifest from a finished media file. A current report should not silently incorporate stale failure screenshots or historical pass results as new evidence.
 

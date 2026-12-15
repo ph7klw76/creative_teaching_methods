@@ -63,6 +63,26 @@
     <button id="close" aria-label="Close" autofocus><span data-icon="x"></span></button>
     <div id="detail"></div>
   </dialog>
+  <template id="course-tools">
+    <a class="button primary" href="university-physics-course.zip" download>Download skill (ZIP) <span data-icon="down">↓</span></a>
+    <a class="button" href="https://github.com/ph7klw76/creative_teaching_methods/blob/main/docs/interactive-physics-course.md" target="_blank" rel="noopener">Course guide ↗</a>
+  </template>
+  <template id="course-form">
+    <h3>AI prompt</h3>
+    <div class="choices" role="group" aria-label="Prompt type">
+      <button type="button" aria-pressed="true">Original prompt</button>
+      <button type="button" aria-pressed="false">Customise</button>
+    </div>
+    <div class="brief" hidden>
+      <label>Course topic<input name="topic" value="Oscillations and waves"></label>
+      <label>Student level<input name="level" value="First-year physics"></label>
+      <label>Duration<input name="duration" value="4 weeks"></label>
+      <label>Prerequisites<input name="prior" value="Introductory mechanics and calculus"></label>
+      <label>Source materials<input name="sources" value="My syllabus, lecture notes and lab sheets"></label>
+      <label>What should students be able to do?<textarea name="outcome" rows="3">Use a pendulum model to explain when the small-angle approximation becomes inaccurate.</textarea></label>
+      <small>Edits stay in this tab. Copy the prompt before closing.</small>
+    </div>
+  </template>
   <template id="picker">
     <div class="picker">
       <label for="names">Names or group labels, one per line</label>

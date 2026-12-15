@@ -146,6 +146,19 @@ const resources = [
     links: [['Open the guide (PDF)', 'NotebookLM_Understand_Anything.pdf'], ['NotebookLM', 'https://notebooklm.google.com/']]
   },
   {
+    id: 'university-physics-course', category: 'Course design', icon: 'book', format: 'Skill + AI prompt',
+    title: 'Build a university physics course',
+    summary: 'Turn a syllabus into a course plan, interactive lectures and Python labs with a reusable Codex skill.',
+    heading: 'How to start',
+    steps: [
+      'Extract the ZIP and put the entire university-physics-course folder in .agents/skills/ inside your Codex project.',
+      'Add your syllabus and approved teaching materials. Choose the starter prompt or customise the course brief below, then paste it into Codex.',
+      'Review the weekly plan. Test one prediction, its feedback and the matching lab before expanding to the full course.'
+    ],
+    prompt: 'Use $university-physics-course to build or upgrade my university physics course using validated Python and Manim, local narration, a synchronized Remotion video workflow, integrated H5P and an executable JupyterLite lab; publish and verify the course when I request it.',
+    links: [['Full SKILL.md', '.agents/skills/university-physics-course/SKILL.md'], ['Example lecture', 'https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/']]
+  },
+  {
     id: 'quantum-mechanics', category: 'Course design', icon: 'layers', format: 'Essay',
     title: 'Teaching difficult physics',
     summary: 'Break an advanced quantum mechanics problem into steps students can practise.',

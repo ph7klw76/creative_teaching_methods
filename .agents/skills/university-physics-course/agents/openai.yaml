@@ -1,0 +1,4 @@
+interface:
+  display_name: "University Physics Course Builder"
+  short_description: "Create verified physics courses with Remotion and H5P"
+  default_prompt: "Use $university-physics-course to build or upgrade my university physics course using validated Python and Manim, local narration, a synchronized Remotion video workflow, integrated H5P and an executable JupyterLite lab; publish and verify the course when I request it."

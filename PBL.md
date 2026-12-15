@@ -1,12 +1,22 @@
-Problem-based learning (PBL) in university-level physics offers a transformative experience when grounded in real-world relevance and interdisciplinary depth. This module (attached in pdf) blends quantum physics, photonics, and materials science within a condensed matter physics course to challenge students meaningfully.
+# The quantum dot solar concentrator mystery
 
-The learning begins with a fictional but realistic case: Helio Innovations, a renewable energy company, has developed a solar panel using polymer-embedded quantum dots called “HelioDots.” These nanocrystals are engineered to absorb blue-green sunlight and re-emit light sharply at 700 nm, directing it to solar cells optimized for that wavelength. In theory, the quantum confinement effects should yield high efficiency with a narrow emission spectrum. In practice, however, the device underperforms, showing broad emission, low quantum yield, and thermal instability. Batch inconsistencies further complicate performance.
+**One week · Condensed matter physics · Team investigation**
 
-In a 2-hour class session, students are introduced to the case as physics consultants tasked with diagnosing the problem. A handout (attached in pdf)  presents the scenario, key optical and materials challenges, and technical concepts from quantum mechanics and condensed matter physics. This is best done after the fundamental content of the lecture has been covered, the instructor encourages students to identify what they already understand and what they need to investigate.
+[Open the student handout (PDF)](The%20Quantum%20Dot%20Solar%20Concentrator%20Mystery%20%281%29.pdf)
 
-Throughout the week, students independently explore the underlying physics. They use textbooks, curated online resources and lecture notes to understand the possible failure mechanisms ranging from quantum dot size distribution and surface defects to non-radiative recombination and thermal effects. Students analyze and interpret the scenario, eventually organizing their findings into a consulting-style report or class presentation.
+## The case
 
-The instructor provides feedback and improvement not just the technical accuracy but also the quality of reasoning, analysis, and creativity. By tackling authentic challenges like the HelioDot case, students shift from passive content absorption to active, interdisciplinary problem-solving. This one-week PBL module can deepen learning outcomes than many weeks of traditional lecture, helping students see physics as a practical tool to address real-world issues.
+Helio Innovations, a fictional renewable energy company, embeds quantum dots in a polymer panel. These “HelioDots” should absorb blue-green sunlight and emit a narrow band of light near 700 nm, where the attached solar cells work best.
 
-Example as below 
-[https://github.com/ph7klw76/creativeteachingmethod/blob/main/The%20Quantum%20Dot%20Solar%20Concentrator%20Mystery%20(1).pdf]
+The measured spectrum is broad. The quantum yield is low, performance changes with temperature and batches vary. The company wants to know what to test first.
+
+## Run the investigation
+
+1. **Introduce the brief.** After covering quantum confinement, ask teams to act as physics consultants. Separate observations from proposed explanations.
+2. **Build competing explanations.** Compare dot size distribution, surface defects, non-radiative recombination and thermal effects. Ask which observations each explanation accounts for.
+3. **Design a test.** Use course notes, textbooks and research sources to predict what a measurement would show under each explanation.
+4. **Present a recommendation.** Submit a short consulting report or give a presentation. Include a proposed measurement, a prediction and a result that would change the recommendation.
+
+## Give feedback
+
+Assess physical accuracy, the connection between evidence and reasoning, and the ability of the proposed test to distinguish competing explanations. Ask teams which uncertainty still matters most.

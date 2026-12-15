@@ -1,7 +1,10 @@
+# Random name picker
 
-## Random name pick
+[Open the classroom picker](https://ph7klw76.github.io/creative_teaching_methods/#name-picker) to draw names without repeats. Enter one distinct name or group label per line. The list clears when you close the picker.
 
-You can copy this file and save as html after changing the list of the name below
+## Standalone version with sound and confetti
+
+Copy the code below into a file called `picker.html` and open it in a browser. Replace the group labels locally. This version draws independently each time, so a group can be selected twice. Keep personal names out of shared files.
 
 ```html
 
@@ -121,9 +124,7 @@ You can copy this file and save as html after changing the list of the name belo
     </div>
 
     <script>
-        const names = [
-            "WAN MUHAMMAD ADLI BIN WAN MUHAMMAD SUKRI", "MUHD ALIFF FITRI BIN NIRWAN", "OOI CHOON HAN", "JASON LEE TIAN TECK", "NURUL NAJWA BINTI MOHD HASHIM", "MEILIN LI", "NUR IMAN HAZWAN BIN SAHIDAN", "XIA LIPING", "NUR BASYIRAH BINTI SAUFI", "WAN NUR SYAMIMI BINTI WAN AFFANDI", "AINUL MARDHIAH BINTI CHAHURI", "KOH XIAO XUEN", "MA RONG", "CHANG KAH KIEN", "NURFATIN ALISA BINTI MUZAHAIRIL", "ZHOU XINPEI", "MUHAMMAD EIDLAN BIN MOHD NOR AMIRUDDIN", "HARITH RAZIQIN BIN KHALIL", "QAMARINA BINTI AMRAN", "ZHOUYAN", "RORAINE CELESTE ANAK RONALD", "NGAI CHOONG MING", "NAQIYYATUL AILEEN KARMILA BINTI NAZRI", "HAJAR BINTI AZMIN BASYA", "SUHAILA BINTI MAT HASSAN", "CATHERINE IRYSTA ANAK JOHUA", "CAROL CHIN YONG EN", "MUHAMMAD AKMAL IZZ BIN SULAIMAN", "NAHGAJOTHY A/P KARUNAKARAN", "FENG YIXUAN", "NUR AIQA ALYSHA BINTI MOHD ZAIN", "FARAH SYAHMINA HAZIQAH BINTI SHARIPUDDIN", "TAN WEI KAI", "ONG THENG YIK", "MUHAMMAD ZARIF BIN SAIFUL HAFIZI", "LIM SEI HOE", "SOFIA BINTI RAHIM", "NURUL FATIHAH BINTI NAZRI", "NUR SAIDATUL AFIQAH BINTI RAMLI", "YANG JINLONG", "ZAHRA", "NIK SABRINA NATEESHA BINTI KAMAL ZAHARI", "NOR FAZIRAH BINTI MOHD ANUAR", "FOONG YIN KEI", "TAN KAI ZHE", "NURINA ATIQAH BINTI SHAHRUDIN", "ALEYA NADIRA BINTI MOHD AMRAN", "LUQMANULHAKIM BIN MATRABI", "ZHANG ZHIHENG", "NURRASHIDAH BINTI WADZER", "XIAO YUTONG", "HANA HUMAIRA BINTI HENDRY", "WANG YUMO", "AS-SHUHADA BINTI AHMADE", "SOFIYYA KHADEEJA BINTI HASAHUDIN", "RACHEL DAVID", "SITI NUR QASRINA BINTI ABD HAMID", "VANIA JOHN PEREIRA", "NUR ANIS DANIA BINTI MOHD FAUZI", "YANG HAORUI", "MUIZZUDIN", "MUHAMMAD ALIF BIN MOHAMAD SHUKRI", "MUHAMMAD HAIKAL BIN SAIPUL AMRI", "LIN JOON QY", "XIEMENGTING", "NUHA BINTI MOHAMAD NASER", "CHEAH ZHAN SEN", "NUR ATHIRAH BINTI MOHAMAD RUZAMAN", "NOR ALIA SAFIYYA BINTI MOHD FAZLI", "MUHAMMAD DANIAL BIN ZAINUDIN", "SAFIYAH AZRIANA BINTI AZMI", "NUR IZZAH BAHYAH BINTI MOHD ESHAM", "NUR DAMIA BINTI MOHAMAD ZAIDI", "MUHAMMAD ZAIM BIN KAMAROL RIDZUAN", "HASANAL BIN MOHAMMAD SUNSI", "WANG JIN", "FATEEN ZULAIKHA BINTI HAZLI", "MALIKA ZAINAB BINTI ABDULLAH", "NUR NAFISYAH NADIA BINTI KHAIRUDDIN", "NUR SYAZLINDA BINTI HASMI", "SONG JIAXIN", "NUR MIRZA DAYINI BINTI FAIZUL AZLANI", "WAN CHENG", "CAO YE", "ERISYA KAMALIA BINTI MOHAMAD MOHSIN", "NUR ALIA BINTI EFFENDY @ ZAMIRRUDIN", "KARMILA AYU BINTI SAIFUL BAHRI", "IQBAL HAKKIMI BIN NOR HISHAM", "SOFEA BINTI AHMAD FAIZ", "AMIR SYAHMI BIN AHMAD HAIRIDAN", "ZHANG CHAOKAI", "CHEN GUO", "NUR ELISA SUHAILA BINTI AYOB", "MESHALEE A/P KRISHNAMURTHY", "SAIDATUL AZLIN BINTI SAIDIN", "MUHAMMAD NAUFAL BIN MOHD ZULKIFLI", "MUHAMMAD FARKHAN BIN SERU AZAM", "SITI AISYAH BINTI MAHAMUD", "LEONG XUAN YAO", "NUR SAFI BALQIS BINTI AMRAN", "DANIAL ARIFFIN BIN ABU BAKAR", "MUHAMMAD IHSAN BIN IDRUS"
-        ];
+        const names = ["Group A", "Group B", "Group C", "Group D", "Group E"];
 
         const pickedNameElement = document.getElementById('pickedName');
         const pickButton = document.getElementById('pickButton');
@@ -137,7 +138,7 @@ You can copy this file and save as html after changing the list of the name belo
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
             }
         };
-        
+
         // --- Sound Generation ---
         const playTickSound = () => {
             if (!audioContext) return;
@@ -145,7 +146,7 @@ You can copy this file and save as html after changing the list of the name belo
             const gainNode = audioContext.createGain();
             oscillator.connect(gainNode);
             gainNode.connect(audioContext.destination);
-            
+
             oscillator.type = 'triangle';
             oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
             gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
@@ -162,7 +163,7 @@ You can copy this file and save as html after changing the list of the name belo
                 const gain = audioContext.createGain();
                 osc.connect(gain);
                 gain.connect(audioContext.destination);
-                
+
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(freq, audioContext.currentTime + i * 0.1);
                 gain.gain.setValueAtTime(0.2, audioContext.currentTime + i * 0.1);
@@ -196,7 +197,7 @@ You can copy this file and save as html after changing the list of the name belo
             const winner = names[Math.floor(Math.random() * names.length)];
             pickedNameElement.textContent = winner;
             pickedNameElement.classList.add('celebrate');
-            
+
             playSuccessSound();
             createConfetti();
 
@@ -214,7 +215,7 @@ You can copy this file and save as html after changing the list of the name belo
                 const confetti = document.createElement('div');
                 confetti.classList.add('confetti-piece');
                 confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                
+
                 const startX = window.innerWidth / 2;
                 const startY = window.innerHeight / 2;
                 confetti.style.left = `${startX}px`;
@@ -242,4 +243,3 @@ You can copy this file and save as html after changing the list of the name belo
 </body>
 
 </html>
-

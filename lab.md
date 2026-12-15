@@ -1,61 +1,47 @@
-# Lab analysis
+# Checking AI-assisted laboratory analysis
 
-Before automation of measurement and developing AI controlled system for measurement,
-analysis of data can be easily carried out by AI limited by the amount of data you can uploaded in the system.
+## Fit a damped pendulum
 
-For example
-<img width="1020" height="714" alt="image" src="https://github.com/user-attachments/assets/a975b10a-ac51-49c7-a6db-079586d737fb" />
+Start with the measured displacement and time. Estimate the period and decay time by eye before fitting a model.
 
+<img width="1020" height="714" alt="Lab analysis example, screen 1" src="https://github.com/user-attachments/assets/a975b10a-ac51-49c7-a6db-079586d737fb" />
 
-example
-```text
-Based on the attached data, do a non-linear regression to find the parameters and its uncertaity. This is a damped pendulum oscillation
-```
+> Use nonlinear regression to fit the damped pendulum measurements. State the parameter units and explain how you estimated each uncertainty.
 
-<img width="797" height="1024" alt="image" src="https://github.com/user-attachments/assets/37e097bf-11b2-42e8-b481-0b4a4570743d" />
+<img width="797" height="1024" alt="Lab analysis example, screen 2" src="https://github.com/user-attachments/assets/37e097bf-11b2-42e8-b481-0b4a4570743d" />
 
-```text
-plot the graph along with best fitted line along the data with annotated equations with parameters
-```
+> Plot the observations with the fitted curve. Annotate the equation and its parameters, then show the residuals separately.
 
-<img width="989" height="590" alt="image" src="https://github.com/user-attachments/assets/01db5ba5-53f4-40da-9416-44fd2373ca73" />
+<img width="989" height="590" alt="Lab analysis example, screen 3" src="https://github.com/user-attachments/assets/01db5ba5-53f4-40da-9416-44fd2373ca73" />
 
+Check the fitted values against your estimates. Look for systematic patterns in the residuals and ask whether the measurement uncertainties justify the reported precision.
 
-## AI assisted Classical Machine Learning
+## Compare a model with published results
 
-AI is now so powerful that given the data it can run  classical machine learning on complex data.
+In this example, I used supplementary data from a [2018 Organic Electronics paper](https://doi.org/10.1016/j.orgel.2018.09.029) with ChatGPT. The aim was to explore relationships in the data, then compare a model prediction with a figure in the paper.
 
-```text
-Run a machine learning analysis based on the data and write a short report describing the correlation
-```
+> Analyse the data using a machine learning model. Describe the correlations, show how you evaluated the model and identify limitations.
 
-The data is coming from a 2018 paper [here] (https://doi.org/10.1016/j.orgel.2018.09.029) and in 2026, chatgpt 5.2 Extended thinking can analyze the data given in the supplementary  information based on
+<img width="1116" height="819" alt="Lab analysis example, screen 4" src="https://github.com/user-attachments/assets/8ff53c47-ec7e-49ee-8b9d-00d46cb7eaa9" />
 
-<img width="1116" height="819" alt="image" src="https://github.com/user-attachments/assets/8ff53c47-ec7e-49ee-8b9d-00d46cb7eaa9" />
+<img width="1112" height="805" alt="Lab analysis example, screen 5" src="https://github.com/user-attachments/assets/8d83028f-4afe-4d4c-bd99-52f02b8366df" />
 
-<img width="1112" height="805" alt="image" src="https://github.com/user-attachments/assets/8d83028f-4afe-4d4c-bd99-52f02b8366df" />
+<img width="858" height="1032" alt="Lab analysis example, screen 6" src="https://github.com/user-attachments/assets/5abf4959-de4b-4e07-a35d-215708c5df28" />
 
-<img width="858" height="1032" alt="image" src="https://github.com/user-attachments/assets/5abf4959-de4b-4e07-a35d-215708c5df28" />
+<img width="825" height="728" alt="Lab analysis example, screen 7" src="https://github.com/user-attachments/assets/10185a3b-2774-42f3-8a49-4f621424f03a" />
 
-<img width="825" height="728" alt="image" src="https://github.com/user-attachments/assets/10185a3b-2774-42f3-8a49-4f621424f03a" />
+> Plot the relationships discussed above. Label the axes with units and distinguish measured values from predictions.
 
-```text
-plot all relevant graphs to illustate the above so that it is clear
-```
+<img width="733" height="812" alt="Lab analysis example, screen 8" src="https://github.com/user-attachments/assets/e8cc75ef-df0f-481a-8f25-697f15acaae1" />
 
-<img width="733" height="812" alt="image" src="https://github.com/user-attachments/assets/e8cc75ef-df0f-481a-8f25-697f15acaae1" />
+<img width="692" height="830" alt="Lab analysis example, screen 9" src="https://github.com/user-attachments/assets/c6823c01-3d6a-46bc-baf9-392422ae107e" />
 
-<img width="692" height="830" alt="image" src="https://github.com/user-attachments/assets/c6823c01-3d6a-46bc-baf9-392422ae107e" />
+## Where the reproduction failed
 
-It fails  to reproduce the more challenging contour plot in the paper that requires deeper understanding of domain field.
+The analysis did not reproduce the paper’s more challenging contour plot. Try this request and compare the result with the published figure.
 
-```text
-based on above data and analysis plot :"Contour plot showing the relation between triplet energy of HTL and ETL with device efficiency with EML triplet energy is fixed at 2.60, 2.80, 3.00 eV respectively. So three separate contopur plots . Use the ML (Random Forest) Predicted  (cd/A) to interpolate the data so that it can produce such plots"
-```
+> Use random forest predictions of current efficiency (cd/A) to plot contours against the triplet energies of the hole transport layer and electron transport layer. Produce separate panels with the emissive layer triplet energy fixed at 2.60, 2.80 and 3.00 eV.
 
-<img width="658" height="1141" alt="image" src="https://github.com/user-attachments/assets/de389521-8757-4f3d-88a4-5ef5b9e84171" />
+<img width="658" height="1141" alt="Lab analysis example, screen 10" src="https://github.com/user-attachments/assets/de389521-8757-4f3d-88a4-5ef5b9e84171" />
 
-
-
-
-
+**Discussion question.** Which regions of each plot have nearby measurements? Identify any assumptions about other device parameters that you would need to reproduce the original comparison.

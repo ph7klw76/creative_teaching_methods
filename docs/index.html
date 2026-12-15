@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Creative Teaching Methods · University physics</title>
+  <meta name="description" content="Explore classroom activities, interactive simulations and assessment prompts for university physics, from quantum dots to a five-question exit quiz.">
+  <meta property="og:title" content="Creative Teaching Methods">
+  <meta property="og:description" content="A practical teaching library for university physics educators.">
+  <meta property="og:image" content="https://ph7klw76.github.io/creative_teaching_methods/physics.webp">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="resources.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#library">Skip to resources</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="mark.svg" width="36" height="36" alt="">Creative Teaching Methods</a>
+      <a href="#library">Library</a>
+      <a href="#name-picker">Name picker</a>
+      <a href="#about">About</a>
+      <a class="github" href="https://github.com/ph7klw76/creative_teaching_methods">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></svg>GitHub <span data-icon="out"></span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero wrap">
+      <div>
+        <div class="eyebrow">University physics</div>
+        <h1>Creative Teaching<br><em>Methods</em></h1>
+        <p>Classroom activities, simulations and AI prompts to help students reason through physics problems.</p>
+        <div class="actions">
+          <a class="button primary" href="#library">Explore resources <span data-icon="down"></span></a>
+          <button id="random"><span data-icon="shuffle"></span> Surprise me</button>
+        </div>
+      </div>
+      <img class="art" src="physics.webp" width="1536" height="1024" alt="An atom, a wave and a wireframe cube rise from an open book.">
+    </div>
+    <section id="library" aria-labelledby="heading">
+      <div class="wrap">
+        <div class="tools">
+          <h2 id="heading">Resource library <span id="count" aria-live="polite"></span></h2>
+          <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Search resources…" aria-label="Search resources"></label>
+        </div>
+        <div id="filters" aria-label="Filter resources" role="group"></div>
+        <div id="grid"></div>
+        <div id="empty" hidden>
+          <h3>No matching resources</h3><p></p><button id="reset">Show all resources</button>
+        </div>
+        <noscript>Use the <a href="https://github.com/ph7klw76/creative_teaching_methods#readme">full resource directory on GitHub</a> or enable JavaScript to search this library.</noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img width="28" height="28" src="mark.svg" alt="">Creative Teaching Methods</a>
+    <a href="#about">About the collection</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <dialog aria-labelledby="detail-title">
+    <button id="close" aria-label="Close" autofocus><span data-icon="x"></span></button>
+    <div id="detail"></div>
+  </dialog>
+  <template id="picker">
+    <div class="picker">
+      <label for="names">Names or group labels, one per line</label>
+      <textarea id="names" autocomplete="off" spellcheck="false" rows="4" placeholder="Group A&#10;Group B&#10;Group C"></textarea>
+      <small>Names stay in this tab and clear when you close the picker. Give students with the same name distinct labels.</small>
+      <output aria-live="polite">Ready to draw</output>
+      <div class="actions"><button class="primary" id="draw">Pick a name</button><button id="restart">Reset round</button></div>
+    </div>
+  </template>
+  <template id="about">
+    <div class="eyebrow">About the collection</div>
+    <h2 id="detail-title">Creative Teaching Methods</h2>
+    <p>These resources grew out of university physics teaching, from discussions about energy conservation to labs on magnetism. Each activity gives you a starting question, a way to use it in class and a link to the original material.</p>
+    <h3>Using the library</h3>
+    <p>Bookmark resources to find them in Saved on this browser. Open a resource and copy its address to share it. The name picker works locally and never saves a class list.</p>
+    <h3>Working with AI</h3>
+    <p>Check calculations, references and answer keys against your course sources. Use approved tools and remove identifying details from student work before sharing it.</p>
+    <a class="button primary" href="https://github.com/ph7klw76/creative_teaching_methods">Browse the repository ↗</a>
+  </template>
+</body>
+</html>

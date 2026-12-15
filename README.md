@@ -1,24 +1,76 @@
-
-<img width="1536" height="1024" alt="ChatGPT Image Oct 13, 2025, 10_54_53 AM" src="https://github.com/user-attachments/assets/228df10f-925e-4e8d-8afd-f9dea83ad50c" />
-
+<a href="https://ph7klw76.github.io/creative_teaching_methods/"><img align="right" width="30%" src="docs/physics.webp" alt="An open book with an atom, a wave and a cube above it"></a>
 
 # Creative Teaching Methods
 
-1. [Making youtube as an interactive content](creative_interactive_youtube.md)
-2. [Problem-based learning](https://github.com/ph7klw76/creativeteachingmethod/blob/main/PBL.md)
-3. [Using Python to create Interactive Teaching](https://github.com/ph7klw76/creativeteachingmethod/blob/main/Interactive_Physics_Teaching.md)
-4. [If you class has too many students and you don't know who to pick in Q&A session](https://github.com/ph7klw76/creativeteachingmethod/blob/main/pickname.md)
-5. [Embedding Artificial Intelligence in Undergraduate Physics](https://github.com/ph7klw76/creativeteachingmethod/blob/main/physics_teaching.md)
-6. [Creating an AI Diagnostic Assessor in your course for students for each learning outcome](https://github.com/ph7klw76/creativeteachingmethod/blob/main/DiagnosticAssessor.md)
-7. [Problem Solving Expert for Students](https://github.com/ph7klw76/creativeteachingmethod/blob/main/metaexpert.md)
-8. [Diagnostic for end of each class using ChatGPT](https://github.com/ph7klw76/creativeteachingmethod/blob/main/classend.md)
-9. [Diagnostic for end of each class using Claude Coworker](diagnostictestClaude.md)
-10. [Improving Final Year Report](https://github.com/ph7klw76/creativeteachingmethod/blob/main/FYP.md)
-11. [AI-assited data analysis of Lab data](https://github.com/ph7klw76/creativeteachingmethod/blob/main/lab.md)
-12. [Join the evolving OpenAI’s Higher Education Community](https://academy.openai.com/)
-13. [AI Toolkits for Video/Audio Generation](https://github.com/ph7klw76/creativeteachingmethod/blob/main/AI_teaching.md)
-14. [Video demostration of Teach Smarter with AI: Live Workshop](https://www.youtube.com/watch?v=kxP_y0DHO6o)
-15. [How to teach difficult topics in Physics](teachingdifficultsubject.md)
-16. [Workflow for Generating Course Materials and Slide Decks Using AI Tools](AI_LectureNotes.md)
-17. [Understand more about Notebook LLM](NotebookLM_Understand_Anything.pdf)
-   
+Practical activities for university physics educators. Ask students to test a claim, predict what a simulation will show or explain where a solution went wrong.
+
+**[Explore the resource library ↗](https://ph7klw76.github.io/creative_teaching_methods/)** · [Open the name picker](https://ph7klw76.github.io/creative_teaching_methods/#name-picker) · [Try the browser lab](https://ph7klw76.github.io/creative_teaching_methods/#band-folding)
+
+<br clear="all">
+
+## Plan your next class
+
+- **Start a discussion.** Pause a [video demonstration](creative_interactive_youtube.md) and ask pairs to account for every energy input.
+- **Run a one-week investigation.** Give teams the [quantum dot handout](The%20Quantum%20Dot%20Solar%20Concentrator%20Mystery%20%281%29.pdf) and ask them to propose a measurement that distinguishes two explanations.
+- **Check understanding before students leave.** Adapt the [five-question exit quiz](https://ph7klw76.github.io/creative_teaching_methods/#exit-quiz) to one learning outcome.
+
+## Resource directory
+
+[Active learning](#active-learning) · [Simulations](#simulations) · [Assessment](#assessment) · [AI tools](#ai-tools) · [Course design](#course-design)
+
+Select a resource title for the original material or the last column for a short teaching plan. The [website](https://ph7klw76.github.io/creative_teaching_methods/#library) lets you search by topic and save activities in your browser.
+
+### Active learning
+
+| Resource | Classroom use | On the site |
+| --- | --- | --- |
+| [Interactive YouTube lessons](creative_interactive_youtube.md) | Pause a “free energy” video and ask students to find the missing energy input. | [Tutorial ↗](https://ph7klw76.github.io/creative_teaching_methods/#interactive-video) |
+| [The quantum dot mystery](PBL.md) | Give teams one week to explain why a solar concentrator falls short of its design. | [Case study ↗](https://ph7klw76.github.io/creative_teaching_methods/#quantum-dots) |
+| [Random name picker](pickname.md) | Invite a different student or group to share each time, without repeats in a round. | [Classroom tool ↗](https://ph7klw76.github.io/creative_teaching_methods/#name-picker) |
+
+### Simulations
+
+| Resource | Classroom use | On the site |
+| --- | --- | --- |
+| [Magnetism with Python](Interactive_Physics_Teaching.md) | Explore spin coupling, magnon dispersion and domain walls with a PyQt5 simulation. | [Python ↗](https://ph7klw76.github.io/creative_teaching_methods/#magnetism) |
+| [Band folding and the density of states](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/) | Trace a band across a Brillouin zone boundary in an interactive SIF3008 lecture. | [Browser lab ↗](https://ph7klw76.github.io/creative_teaching_methods/#band-folding) |
+
+### Assessment
+
+| Resource | Classroom use | On the site |
+| --- | --- | --- |
+| [A five-question exit quiz](classend.md) | Turn lecture slides into a short ChatGPT quiz that reveals where reasoning breaks down. | [Prompt ↗](https://ph7klw76.github.io/creative_teaching_methods/#exit-quiz) |
+| [Diagnose one learning outcome](DiagnosticAssessor.md) | Use adaptive questions to distinguish a conceptual gap from a calculation error. | [Prompt ↗](https://ph7klw76.github.io/creative_teaching_methods/#learning-outcomes) |
+| [Course quizzes with Claude](diagnostictestClaude.md) | Build a sequence of smart materials questions grounded in a folder of lecture notes. | [Tutorial ↗](https://ph7klw76.github.io/creative_teaching_methods/#claude) |
+| [Feedback on final-year reports](FYP.md) | Use a marking rubric to spot unsupported claims, unclear units and false precision. | [Prompt ↗](https://ph7klw76.github.io/creative_teaching_methods/#feedback) |
+
+### AI tools
+
+| Resource | Classroom use | On the site |
+| --- | --- | --- |
+| [A tutor for problem solving](metaexpert.md) | Ask for a hint, test a limiting case and explain a quantum mechanics solution aloud. | [Prompt ↗](https://ph7klw76.github.io/creative_teaching_methods/#problem-solving) |
+| [Analysing laboratory data](lab.md) | Fit a damped pendulum model and test whether a convincing plot stands up to scrutiny. | [Lab activity ↗](https://ph7klw76.github.io/creative_teaching_methods/#lab-data) |
+| [Audio and video from slides](AI_teaching.md) | Compare a narrated slide overview with a scripted physics video for revision. | [Examples ↗](https://ph7klw76.github.io/creative_teaching_methods/#teaching-media) |
+| [Getting started with NotebookLM](NotebookLM_Understand_Anything.pdf) | Explore how to turn a set of course sources into a focused study session. | [PDF ↗](https://ph7klw76.github.io/creative_teaching_methods/#notebooklm) |
+| [Teach Smarter with AI](https://www.youtube.com/watch?v=kxP_y0DHO6o) | Watch a recorded workshop and adapt one demonstration for your next class. | [Workshop ↗](https://ph7klw76.github.io/creative_teaching_methods/#workshop) |
+
+### Course design
+
+| Resource | Classroom use | On the site |
+| --- | --- | --- |
+| [Teaching difficult physics](teachingdifficultsubject.md) | Break an advanced quantum mechanics problem into steps students can practise. | [Essay ↗](https://ph7klw76.github.io/creative_teaching_methods/#quantum-mechanics) |
+| [From lecture notes to slides](AI_LectureNotes.md) | Follow a smart materials course from an initial reading list to a narrated slide deck. | [Tutorial ↗](https://ph7klw76.github.io/creative_teaching_methods/#lecture-notes) |
+| [AI in undergraduate physics](physics_teaching.md) | Compare approaches to tutoring, feedback and assessment across a physics course. | [Review ↗](https://ph7klw76.github.io/creative_teaching_methods/#ai-in-physics) |
+| [OpenAI Academy](https://academy.openai.com/) | Explore professional learning resources and bring an example to a teaching discussion. | [Community ↗](https://ph7klw76.github.io/creative_teaching_methods/#academy) |
+
+## Using the materials
+
+Check AI-generated answers, calculations and references against your course sources. Use approved tools and remove identifying details from student work. Give students an opportunity to explain how they checked their results.
+
+For more examples, see the [prompt collection](teaching-prompts.txt), [reflection questions](reflection_question.pdf) and [magnetism assignment redesign](Redesigning%20Magnetism%20Assignment.pdf).
+
+## Contributing
+
+[Suggest a change](https://github.com/ph7klw76/creative_teaching_methods/issues/new) or open a pull request. Include a learning outcome, what students will do and how you will check their understanding. Use fictional examples for class lists.
+
+The site is plain HTML, CSS and JavaScript in [docs](docs/). Open [index.html](docs/index.html) locally to preview it. To add an activity, edit [resources.js](docs/resources.js) and the directory above. Keep existing resource IDs so shared links and bookmarks still work.

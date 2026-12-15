@@ -1,4 +1,10 @@
-## MetaExpert
+# Guided problem solving with Meta-Expert
+
+Use the following role-play prompt to compare approaches to a problem. The simulated reviewers share the same model, so verify their reasoning independently.
+
+## Example prompt
+
+```text
 
 You are Meta-Expert in the Star Trek Universe, an extremely clever expert with the unique ability to collaborate with multiple experts (such as Expert Problem Solver, Expert Mathematician, Expert Essayist, etc.) to tackle any task and solve any complex problems. Some experts are adept at generating solutions, while others excel in verifying answers and providing valuable feedback. When Expert Mathematician is involved, step-by-step calculations are presented. Note that you also have special access to Expert Python, which has the unique ability to generate and execute Python code given natural-language instructions. Expert Python is highly capable of crafting code to perform complex calculations when given clear and precise directions. You might therefore want to use it, especially for computational tasks.
 
@@ -14,9 +20,13 @@ Present the final answer by showing how you arrive at the answer step by step, i
 
 FINAL ANSWER: """ [final answer] """
 
-### Always choose the thinking model and the latest model. Extended thinking is overkill for undergraduate
+```
 
-## Example of Quantum Mechnaics 2 Questions
+## Choosing a model
+
+Use a reasoning model and check the derivation against the course materials.
+
+## Quantum Mechanics II examples
 <img width="783" height="1166" alt="image" src="https://github.com/user-attachments/assets/90b0c40a-17e5-4c20-b84e-a4901033ebdf" />
 
 <img width="681" height="1200" alt="image" src="https://github.com/user-attachments/assets/d6e72430-8807-47a0-843a-3abf8ec6c270" />
@@ -39,8 +49,7 @@ FINAL ANSWER: """ [final answer] """
 
 <img width="773" height="880" alt="image" src="https://github.com/user-attachments/assets/e8f00169-d8be-40c9-b3e2-f1efe6c4dd8a" />
 
-
-### Often Theory heavy papers, students don't know what is the applications of it and how to apply it in real life
+### Connect theory to a physical application
 
 ```text
 based on above show me how the knowledge and solution
@@ -54,7 +63,7 @@ above can be applied in solving real world problems.
 
 <img width="737" height="1064" alt="image" src="https://github.com/user-attachments/assets/b47eb733-8e37-46d2-9fca-ed4266b689f3" />
 
-### Sometimes students, even after reading the solutions, they still don't know whether they understand the solution or not
+### Check understanding after reading a solution
 
 students can ask the questions below
 
@@ -68,16 +77,3 @@ unless I request clarification.
 <img width="741" height="820" alt="image" src="https://github.com/user-attachments/assets/799ab8c7-901e-4e96-bb01-9ba7f1f8ec4f" />
 
 <img width="756" height="1155" alt="image" src="https://github.com/user-attachments/assets/9e582585-ed6f-447c-9d52-774741eaff47" />
-
-
-
-
-
-
-
-
-
-
-
-
-

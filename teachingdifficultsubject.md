@@ -1,5 +1,3 @@
-
-
 # Teaching Advanced Quantum Mechanics: Rethinking the Learning Environment
 
 Teaching very hard topics like advanced quantum mechanics or its applications in materials often feels like watching students run into an invisible wall. You give them a challenging problem, they stare at it, produce almost nothing, and you can see their confidence drop. You try again with a different question, and the result is the same. After a while, it is easy for both teacher and student to conclude, “Maybe they’re just not cut out for this.” But there’s another way to understand what’s happening: it might not be the students that are broken—it might be the learning environment.
@@ -48,8 +46,4 @@ This way of thinking changes how we interpret difficulty. When students are stuc
 
 Although this blog has focused on advanced quantum mechanics and materials, the same pattern applies almost anywhere in the curriculum. You identify what genuine success looks like. You check honestly where students are now. You locate the step where they first fall apart. You design tasks that train that specific step. You let them practice those steps in class and in homework. Then you come back to the original goals and see whether anything has changed. That loop—define, diagnose, design, test, refine—is the teaching version of what that MIT paper did for AI models. It is not about making physics easy. It is about making learning possible.
 
-
 <img width="902" height="1139" alt="image" src="https://github.com/user-attachments/assets/63d9e2fe-a336-491b-a1f5-fc3c0377d179" />
-
-
-

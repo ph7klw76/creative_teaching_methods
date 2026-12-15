@@ -101,6 +101,10 @@ li::marker { font-weight:bold; color:var(--blue) }
 @media(max-width:500px) { .brief { grid-template-columns:1fr } }
 .prompt button { background:white; min-height:37px }
 #detail .button { margin:14px 8px 0 0 }
+.step-link,.example-link { color:var(--blue); font-weight:600; display:flex; width:fit-content; align-items:center; gap:5px }
+.example-link { margin-top:16px }
+.step-link svg { width:15px; height:15px }
+.step-link:hover,.example-link:hover { text-decoration:underline }
 .picker label { font-weight:600 }
 textarea { width:100%; border:1px solid #b7bed0; border-radius:6px; padding:10px; resize:vertical; display:block; margin:8px 0 }
 small { color:var(--muted); display:block }

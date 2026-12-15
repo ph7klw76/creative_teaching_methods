@@ -56,13 +56,21 @@ Wait for my review before expanding the other weeks or publishing.
 
 After reviewing the pilot, ask Codex to build the remaining weeks with the same structure. Keep the variables, tests and feedback specific to each topic.
 
-## Try the band-folding lesson as a student
+## SIF3008 worked example
 
-The [SIF3008 band-folding lecture](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/) asks students to distinguish folding the bands by doubling the unit cell from opening a gap by alternating the hopping strengths.
+**[Open the interactive lecture](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/)** · [Open the lecturer’s walkthrough](https://ph7klw76.github.io/creative_teaching_methods/#sif3008-band-folding)
 
-1. In [Watch & Question](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/#watch), answer a timed prediction before the explanation. Try a wrong response and follow the review link.
-2. In the [Model explorer](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/#explore), compare uniform and alternating bonds and observe how the dispersion and density of states change.
-3. In the [Python lab](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/#python-lab), run the notebook in JupyterLite, change a parameter, and explain the result. The lesson also provides the notebook, captions, and native H5P file for download.
+Kai Lin Woon’s SIF3008 condensed matter physics lecture starts with a question. If we group the same atoms into pairs, does an energy gap open? Ask students to sketch the two branches before showing the explorer.
+
+| Part of the lesson | What to try | What students should explain |
+| --- | --- | --- |
+| [Watch & Question](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/#watch) | Answer a prediction in the H5P video. Try an incorrect choice and follow the feedback back to the explanation. | Which physical property would have to change for the prediction to hold? |
+| [Model explorer](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/#explore) | Set **Chain bond contrast** to 0, then 0.30. Look at the folded branches at the zone edge. | With equal bonds the branches touch. Alternating the hopping strengths to 1.3t and 0.7t opens a gap of 2 × \|1.3t − 0.7t\| = 1.20t, where t is the reference hopping energy. |
+| [Python lab](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/#python-lab) | Launch JupyterLite or download the notebook. Use the real-space calculation to check the gap, then try a new contrast. | At a contrast of 0.15, what gap do you predict? Cite a computed result to defend your answer. |
+
+**Instructor check.** At 0.15 the gap is 0.60t. To test whether students can transfer the idea, switch the separate square-lattice model from a 1×1 cell to a 3×3 cell. Nine branches now occupy a ninth of the original zone area. Ask why the normalised density of states stays the same.
+
+**Adapt this design.** Choose one change that only affects how a system is described and another that changes the physics. Have students commit to a prediction, vary a control, then use an independent calculation to explain the difference. The lecture also offers captions, an H5P download and a notebook for reuse.
 
 ### Adapt the prompt for a single lecture
 

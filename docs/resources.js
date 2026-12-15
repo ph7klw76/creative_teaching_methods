@@ -1,4 +1,5 @@
 // Links without a scheme refer to files on the repository's main branch.
+const bandFoldingLecture = 'https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/';
 // Keep IDs stable so that saved items and shared links continue to work.
 const resources = [
   {
@@ -55,7 +56,7 @@ const resources = [
       'Use the interactive lecture to compare the folded bands with the original sketch. Identify where a gap opens.',
       'Have students predict how that gap will appear in the density of states. Check the prediction in the browser lab.'
     ],
-    links: [['Launch the lecture', 'https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/']]
+    links: [['Launch the lecture', bandFoldingLecture]]
   },
   {
     id: 'name-picker', category: 'Active learning', icon: 'people', format: 'Classroom tool',
@@ -156,7 +157,23 @@ const resources = [
       'Review the weekly plan. Test one prediction, its feedback and the matching lab before expanding to the full course.'
     ],
     prompt: 'Use $university-physics-course to build or upgrade my university physics course using validated Python and Manim, local narration, a synchronized Remotion video workflow, integrated H5P and an executable JupyterLite lab; publish and verify the course when I request it.',
-    links: [['Full SKILL.md', '.agents/skills/university-physics-course/SKILL.md'], ['Example lecture', 'https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/']]
+    links: [['Full SKILL.md', '.agents/skills/university-physics-course/SKILL.md']]
+  },
+  {
+    id: 'sif3008-band-folding', category: 'Course design', icon: 'layers', format: 'Worked example',
+    title: 'SIF3008: Interactive band folding',
+    summary: 'Does doubling the unit cell open a gap? Follow one prediction from an H5P video to a model explorer and a Python lab.',
+    heading: 'Lecturer’s walkthrough',
+    featuredLink: ['Open the SIF3008 lecture', bandFoldingLecture],
+    steps: [
+      'Ask students to sketch the bands before the reveal. Use the video feedback to revisit an incorrect prediction.',
+      'Set Chain bond contrast to 0, then 0.30. The folded branches touch for equal bonds. Alternating the hopping strengths opens a gap of 1.20t, where t is the reference hopping energy.',
+      'Ask students to predict the gap at 0.15 and check it with the real-space calculation in JupyterLite. A gap of 0.60t is the expected result.'
+    ],
+    stepLinks: [['Watch & Question', bandFoldingLecture + '#watch'], ['Model explorer', bandFoldingLecture + '#explore'], ['Python lab', bandFoldingLecture + '#python-lab']],
+    promptHeading: 'Adapt with the University Physics Course skill',
+    prompt: 'Use $university-physics-course to turn my notes on [topic] into an interactive lecture for [student level]. Follow the SIF3008 band-folding example. Choose a common misconception and ask for a prediction before the video reveals the result. Add an H5P question with feedback and a review link. Build a model explorer and a JupyterLite notebook that test the same prediction. Include an independent check, a new case for students to explain and an answer key for the lecturer. Keep the preview local for review.',
+    links: [['Instructor notes', 'https://github.com/ph7klw76/creative_teaching_methods/blob/main/docs/interactive-physics-course.md#sif3008-worked-example']]
   },
   {
     id: 'quantum-mechanics', category: 'Course design', icon: 'layers', format: 'Essay',

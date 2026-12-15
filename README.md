@@ -60,8 +60,14 @@ Select a resource title for the original material or the last column for a short
 
 Start with your syllabus and one prediction students should be able to defend. The [full skill instructions](.agents/skills/university-physics-course/SKILL.md) connect the course plan to a tested Python model, narrated lessons, H5P questions and a JupyterLite lab.
 
+#### Worked example · SIF3008 interactive band-folding lecture
+
+**[Open the lecture](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/)** · [Lecturer’s walkthrough and AI prompt](https://ph7klw76.github.io/creative_teaching_methods/#sif3008-band-folding)
+
+Does grouping identical atoms into pairs open an energy gap? See how the University Physics Course skill connects a [timed prediction](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/#watch), a [model students can change](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/#explore) and a [Python investigation](https://ph7klw76.github.io/SIF3008/docs/electronic-structure/band-folding-interactive/#python-lab). Use the [instructor notes](docs/interactive-physics-course.md#sif3008-worked-example) to adapt the same sequence to your topic.
+
 <details>
-<summary>Copy the original AI prompt</summary>
+<summary>Copy the original university physics course prompt</summary>
 
 ```text
 Use $university-physics-course to build or upgrade my university physics course using validated Python and Manim, local narration, a synchronized Remotion video workflow, integrated H5P and an executable JupyterLite lab; publish and verify the course when I request it.

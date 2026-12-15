@@ -150,19 +150,31 @@ Give me a local preview, editable sources and the checks you actually ran. Flag 
 const modal = $('dialog');
 const detail = $('#detail');
 const baseTitle = document.title;
+let courseView;
+function resourceLink([name, file], style) {
+  return `<a class="${style}" href="${url(file)}" target="_blank" rel="noopener noreferrer">${name} ${icon('out')}</a>`;
+}
 function renderRoute() {
   const id = location.hash.slice(1);
   const item = resources.find(r => r.id === id);
-  if (id === 'about') {
+  // Keep the lecturer's edited brief intact while they inspect the worked example.
+  if (id === 'sif3008-band-folding' && detail.querySelector('.brief')) {
+    courseView = [...detail.childNodes];
+  }
+  if (id === 'university-physics-course' && courseView) {
+    detail.replaceChildren(...courseView);
+    courseView = null;
+  } else if (id === 'about') {
     detail.replaceChildren($('#about').content.cloneNode(true));
   } else if (item) {
     detail.innerHTML = `${tag(item)}<h2 id="detail-title">${item.title}</h2>
       <p>${item.summary}</p>
-      <div id="activity"></div>
+      <div id="activity">${item.featuredLink ? resourceLink(item.featuredLink, 'button primary') : ''}</div>
       <h3>${item.heading || 'Try it in class'}</h3>
-      <ol>${item.steps.map(step => `<li>${step}</li>`).join('')}</ol>
+      <ol>${item.steps.map((step, i) => `<li>${item.stepLinks?.[i] ? resourceLink(item.stepLinks[i], 'step-link') : ''}${step}</li>`).join('')}</ol>
+      ${item.promptHeading ? '<h3>' + item.promptHeading + '</h3>' : ''}
       ${item.prompt ? '<div class="prompt"><p>' + item.prompt + '</p><button id="copy">Copy prompt</button></div>' : ''}
-      ${item.links.map(([name, file], i) => `<a class="button ${i ? '' : 'primary'}" href="${url(file)}" target="_blank" rel="noopener noreferrer">${name} ${icon('out')}</a>`).join('')}`;
+      ${item.links.map((link, i) => resourceLink(link, i || item.featuredLink ? 'button' : 'button primary')).join('')}`;
     if (item.prompt) $('#copy').onclick = async e => {
       const button = e.currentTarget;
       try {
@@ -177,12 +189,14 @@ function renderRoute() {
     if (item.id === 'university-physics-course') setupCourse(item);
   } else {
     modal.close();
+    courseView = null;
     detail.replaceChildren();
     document.title = baseTitle;
     return;
   }
   document.title = $('#detail-title').textContent + ' · Creative Teaching Methods';
   if (!modal.open) modal.showModal();
+  else $('#close').focus();
   modal.scrollTop = 0;
 }
 function closeDialog() {

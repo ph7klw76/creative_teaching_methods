@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="resources.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="stars.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#library">Skip to resources</a>
@@ -27,8 +28,9 @@
     </nav>
   </header>
   <main>
-    <div class="hero wrap">
-      <div>
+    <div class="sky">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="hero wrap">
         <div class="eyebrow">University physics</div>
         <h1>Creative Teaching<br><em>Methods</em></h1>
         <p>Classroom activities, simulations and AI prompts to help students reason through physics problems.</p>
@@ -37,7 +39,6 @@
           <button id="random"><span data-icon="shuffle"></span> Surprise me</button>
         </div>
       </div>
-      <img class="art" src="physics.webp" width="1536" height="1024" alt="An atom, a wave and a wireframe cube rise from an open book.">
     </div>
     <section id="library" aria-labelledby="heading">
       <div class="wrap">

@@ -26,21 +26,30 @@ button:hover,.button:hover,.github:hover { color:var(--blue); border-color:var(-
 .skip:focus { top:12px }
 .wrap { width:min(1160px,88%); margin-inline:auto }
 svg { display:block; width:19px; height:19px; flex:none }
-header { border-bottom:1px solid var(--line) }
+header { background:#030815; color:#f8faff; border-bottom:1px solid #ffffff1c }
+header .brand img { filter:brightness(1.9) saturate(.75) }
+header a:hover { color:#9ccaff }
+header .github { border-color:#ffffff4a }
 nav, footer, .brand, .actions, .tools, #filters, .meta, .search, .card-end, .tag, .eyebrow { display:flex; align-items:center }
 nav,footer { gap:36px; min-height:80px; font-size:15px; font-weight:600 }
 .brand { gap:11px; margin-right:auto; font-size:20px; font-weight:700; letter-spacing:-.7px }
 .github { min-height:39px; padding:0 14px; gap:8px; font-size:14px }
 .github span svg { width:15px }
-.hero { display:grid; grid-template-columns:1.17fr 1fr; gap:2%; align-items:center; padding-block:clamp(52px,5vw,74px) }
-.art { width:100%; height:auto; mix-blend-mode:multiply }
+.sky { position:relative; color:#f8faff; background:radial-gradient(ellipse 50% 90% at 75% 52%,#0c2344,transparent),#030815 }
+#stars { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.hero { position:relative; padding-block:clamp(62px,6vw,92px) }
+.hero .eyebrow { color:#a1caff }
+.hero .primary { background:#fff; border-color:#fff; color:#0b1935 }
+.hero .primary:hover { background:#dcecff; border-color:#dcecff }
+#random { background:#07132799; border-color:#ffffff59 }
+#random:hover { background:#142949; color:white; border-color:#9ccaff }
 .eyebrow, .tag { font:700 12px/1.4 "Segoe UI",Arial,sans-serif; text-transform:uppercase; letter-spacing:1.65px; gap:11px; color:var(--blue) }
 .eyebrow::before { content:""; width:30px; height:3px; background:var(--orange) }
 h1,h2,h3,p { margin:0 }
 h1,h2,h3 { font-family:var(--serif); font-weight:500; line-height:1.1; letter-spacing:-.043em }
 h1 { font-size:clamp(50px,6.32vw,84px); margin:18px 0 22px; line-height:.98; letter-spacing:-.058em }
-h1 em { color:var(--blue) }
-.hero p { color:var(--muted); max-width:485px; font-size:clamp(17px,1.45vw,20px); line-height:1.5; text-wrap:pretty }
+h1 em { color:#99c7ff }
+.hero p { color:#c3d0e4; max-width:min(485px,46%); font-size:clamp(17px,1.45vw,20px); line-height:1.5; text-wrap:pretty }
 .actions { gap:13px; margin-top:28px; flex-wrap:wrap }
 .hero .button { gap:15px }
 .hero .actions > * { min-height:49px }
@@ -126,9 +135,11 @@ output { display:block; margin-top:14px; font-size:22px; color:var(--blue); font
   .brand { width:100% }
   .github { margin-left:auto; border:none; padding:0; min-height:28px }
   .github span { display:none }
-  .hero { grid-template-columns:1fr; padding:36px 0; gap:32px }
+  .sky { background:radial-gradient(ellipse 88% 38% at 50% 77%,#0c2344,transparent),#030815 }
+  .hero { padding:36px 0 0 }
+  .hero::after { content:""; display:block; height:clamp(235px,64vw,340px) }
+  .hero p { max-width:485px }
   h1 { font-size:clamp(40px,11.1vw,72px); margin:15px 0 18px }
-  .art { width:min(80%,370px); margin:auto }
   .tools { align-items:stretch; flex-direction:column }
   .search { width:100% }
   #library { padding:30px 0 42px }
@@ -151,4 +162,8 @@ output { display:block; margin-top:14px; font-size:22px; color:var(--blue); font
 }
 @media(prefers-reduced-motion:no-preference){
   html { scroll-behavior:smooth }
+}
+@media print, (forced-colors:active) {
+  #stars,.hero::after { display:none }
+  header,.sky,.hero .eyebrow,h1 em,.hero p { background:none; color:CanvasText }
 }

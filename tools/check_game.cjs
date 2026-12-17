@@ -145,7 +145,8 @@ async function builder(page) {
   assert.equal(prompt.toString().replaceAll('\r\n', '\n').trim(), canonical('master-prompt.txt'));
   await page.locator('.game-help summary').click();
   const skill = await download(page, '.game-help a', 'SKILL.md');
-  assert.equal(skill.toString().replaceAll('\r\n', '\n').trim(), canonical('SKILL.md.txt'));
+  const source = fs.readFileSync(path.resolve('.agents', 'skills', id, 'SKILL.md'), 'utf8');
+  assert.ok(skill.equals(Buffer.from(source.replaceAll('\r\n', '\n'))), 'Skill bytes including YAML metadata');
   await page.keyboard.press('Escape');
   await page.locator('dialog').waitFor({ state: 'hidden' });
   await page.fill('#search', 'critical thinking');

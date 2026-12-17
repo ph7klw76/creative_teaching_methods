@@ -42,15 +42,16 @@ def main():
     for ref in FILES[2:]:
         assert '(' + ref + ')' in content(SKILL / 'SKILL.md')
     script = PUBLIC / 'builder.js'
-    js, matches = re.subn(
-        r'^const discoveryPrompt = .*;$',
-        lambda _: 'const discoveryPrompt = ' + json.dumps(prompt.strip(), ensure_ascii=False) + ';',
-        content(script), flags=re.MULTILINE)
-    assert matches == 1
+    # Pages treats a leading YAML block in standalone text files as site metadata.
+    # Package the complete skill in the builder so both downloads keep the same header.
+    js = content(script)
+    for name, text in [('discoverySkill', content(SKILL / 'SKILL.md')),
+                       ('discoveryPrompt', prompt.strip())]:
+        assignment = f'const {name} = ' + json.dumps(text, ensure_ascii=False) + ';'
+        js, matches = re.subn(rf'^const {name} = .*;$', lambda _: assignment, js, flags=re.MULTILINE)
+        assert matches == 1
     outputs = {
         PUBLIC.with_suffix('.zip'): bundle.getvalue(),
-        # Pages processes Markdown front matter. Serve the unmodified source as plain text.
-        PUBLIC / 'SKILL.md.txt': content(SKILL / 'SKILL.md'),
         PUBLIC / 'master-prompt.txt': prompt,
         script: js
     }

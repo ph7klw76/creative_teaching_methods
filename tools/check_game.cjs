@@ -243,9 +243,12 @@ async function signal(page) {
       await shot(page, 'both-fit');
       await scan(page);
     }
+    const nextCase = (n % 4) + 1;
     await page.click('#next');
+    await page.waitForURL(url(id + '/play.html?case=' + nextCase), { waitUntil: 'load' });
+    await page.locator('#rows tr').first().waitFor({ state: 'visible' });
+    assert.equal(await page.textContent('#scenario'), 'Case 0' + nextCase);
     assert.equal(await page.locator('#rows tr').count(), 1);
-    assert.equal(new URL(page.url()).searchParams.get('case'), String((n % 4) + 1));
   }
   // Independent travel-time calculation in SI units for every spare in every scenario.
   const all = await page.evaluate(() =>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The colour cue · Thermal lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 1060px;
+        padding: 18px;
+        background: #edf3f1;
+        color: #132e36;
+        font: 16px/1.45 system-ui;
+      }
+      header,
+      section {
+        background: white;
+        padding: clamp(16px, 3vw, 30px);
+        border-radius: 18px;
+      }
+      header {
+        background: #113a42;
+        color: #fbfffe;
+      }
+      header b {
+        color: #8ce4cd;
+        letter-spacing: 0.12em;
+        font-size: 13px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        letter-spacing: -0.04em;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 14px 0;
+        align-items: start;
+      }
+      section {
+        min-width: 0;
+      }
+      label {
+        display: block;
+        margin: 12px 0;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #627c7e;
+        background: white;
+        border-radius: 8px;
+        width: 100%;
+        padding: 10px;
+      }
+      button,
+      summary {
+        font-weight: 650;
+        cursor: pointer;
+      }
+      button {
+        background: #106252;
+        color: white;
+        margin: 5px 0;
+        border: none;
+      }
+      button:hover {
+        background: #11403e;
+        color: white;
+      }
+      input,
+      select,
+      textarea {
+        display: block;
+        margin-top: 4px;
+      }
+      summary {
+        padding: 10px 0;
+        color: #125b5f;
+      }
+      :focus-visible {
+        outline: 3px solid #a44802;
+        outline-offset: 2px;
+      }
+      table,
+      svg {
+        width: 100%;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 5px;
+        border-bottom: 1px solid #ccd;
+      }
+      .reading,
+      #pair {
+        background: #fff0d6;
+        padding: 12px;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: inherit;
+      }
+      footer {
+        display: flex;
+        gap: 12px;
+      }
+      footer button {
+        color: #123;
+        background: white;
+        border: 1px solid #acc;
+      }
+      @media (max-width: 750px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      footer + p {
+        font-size: 14px;
+        margin: 14px 0;
+        color: #2f4b54;
+      }
+      #task {
+        scroll-margin: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>THERMAL LAB · 10 MIN · SIMULATED</b>
+      <h1>The colour cue</h1>
+      <p>
+        Jo needs a warm bath to trigger a colour change on stage. It lost 12 °C in two minutes. Will it keep
+        losing that much? Find out before the show moves to another room.
+      </p>
+      Vary elapsed time only. Each run uses an identical covered bath starting at 80 °C in 20 °C air. Choose a
+      time and compare two forecasts. “Take reading” spends one of two runs and records the result.
+    </header>
+    <main>
+      <section>
+        <h2>Rehearsal bath</h2>
+        <div id="data"></div>
+        <details>
+          <summary>Try a worked example</summary>
+          A different bath cools from 60 to 50 °C in 2 min in a 20 °C room. At 4 min a steady drop gives 40
+          °C. Losing a quarter of the remaining gap again gives 42.5 °C. With ±1.5 °C error, 41 °C fits both.
+          In the rehearsal use “Compare forecasts” before “Take reading”.
+        </details>
+        <details>
+          <summary>Hints</summary>
+          Keep the bath and room fixed.
+          <details>
+            <summary>Which time?</summary>
+            Look for a gap greater than twice the probe bound.
+            <details>
+              <summary>What counts against a model?</summary>
+              Subtract its prediction from the reading. A difference beyond ±1.5 °C excludes it under these
+              assumptions.
+            </details>
+          </details>
+        </details>
+        <details>
+          <summary>Notebook</summary>
+          <pre id="notes"></pre>
+        </details>
+      </section>
+      <section id="task" aria-label="Investigation" tabindex="-1"></section>
+    </main>
+    <footer><button id="save">Save notebook (.txt)</button><button id="reset">Restart</button></footer>
+    <p>
+      This session stays in memory. Save before reloading. Your instructor can review your design, evidence
+      and reasoning separately.
+    </p>
+    <p>
+      <a href="https://ph7klw76.github.io/creative_teaching_methods/#physics-discovery-game"
+        >Build your own physics game ↗</a
+      >
+    </p>
+    <script>
+      'use strict';
+      const el = (id) => document.getElementById(id),
+        task = el('task');
+      const physics = (t, r = 20, start = 80) => [
+        start - 6 * t,
+        r + (start - r) * Math.exp((Math.log(0.8) * t) / 2),
+      ];
+      const measure = (t, n) =>
+        +(physics(t)[1] + { 4: [-1, -1.2], 6: [0.38, -0.52], 8: [-0.476, 0.624] }[t][n]).toFixed(1);
+      const fits = (y, x) => Math.abs(y - x) <= 1.5000001;
+      const verdict = (a, b) =>
+        a ? (b ? 'Both still fit.' : 'Only A fits.') : b ? 'Only B fits.' : 'Neither fits.';
+      const check = (x, u, target) => [Math.abs(x - target) <= 0.5000001, Math.abs(u - 1.5) < 1e-7];
+      const box = (id, name) =>
+        '<label>' + name + '<textarea required id="' + id + '" rows="2" maxlength="450"></textarea></label>';
+      const num = (id, name) =>
+        '<label>' +
+        name +
+        '<input type="number" required step="0.1" min="0" max="100" id="' +
+        id +
+        '"></label>';
+      const read = (id) => el(id).value.trim();
+      let rows, log, used, possible, seen, first;
+      function record(s) {
+        log.push(s);
+        el('notes').textContent = log.join('\n\n');
+      }
+      function draw() {
+        const y = rows.at(-1)[1];
+        let svg =
+          '<svg role="img" aria-label="Bath schematic and readings. Exact values in table below." viewBox="0 0 380 178"><rect x="8" y="35" width="62" height="108" fill="#d6eeeb" rx="9"/><rect x="13" y="62" width="52" height="76" fill="#ffbb7b" rx="6"/><path d="M39 12V103" stroke="#173a41" stroke-width="6"/><circle cx="39" cy="103" r="8" fill="#173a41"/><text x="39" y="133" font-size="14" text-anchor="middle">' +
+          y +
+          '°</text><text transform="translate(85 94) rotate(-90)">°C</text><text x="205" y="175">Time (min)</text>';
+        for (let v = 20; v <= 80; v += 20) {
+          let h = 140 - (v - 20) * 2;
+          svg +=
+            '<path d="M120 ' + h + 'H368" stroke="#bcc"/><text x="88" y="' + (h + 5) + '">' + v + '</text>';
+        }
+        for (let i = 0; i <= 8; i += 2) svg += '<text x="' + (120 + 30 * i) + '" y="157">' + i + '</text>';
+        rows.forEach(
+          ([m, v], i) =>
+            (svg +=
+              '<circle r="5" cx="' +
+              (125 + 30 * m) +
+              '" cy="' +
+              (140 - (v - 20) * 2) +
+              '" fill="' +
+              (i < 2 ? '#106252' : '#ae361f') +
+              '"/>'),
+        );
+        el('data').innerHTML =
+          svg +
+          '</svg><table aria-label="Calibration and measured temperatures"><tr><th>ID</th><th>Min</th><th>°C</th><th>Source</th></tr>' +
+          rows
+            .map(
+              ([m, v], i) =>
+                '<tr><td>P' +
+                i +
+                '</td><td>' +
+                m +
+                '</td><td>' +
+                v.toFixed(1) +
+                '</td><td>' +
+                (i < 2 ? 'Exact reference' : 'Probe') +
+                '</td></tr>',
+            )
+            .join('') +
+          '</table><p>Free calibration P0–P1. Probe readings have at most ±1.5 °C total error including rounding to 0.1 °C. Repeats may share bias.</p>';
+      }
+      function screen(html, label, fn) {
+        task.innerHTML = '<form>' + html + (fn ? '<button>' + label + '</button>' : '') + '</form>';
+        task.querySelector('form').onsubmit = (e) => {
+          e.preventDefault();
+          for (const a of task.querySelectorAll('textarea[required]'))
+            if (!a.value.trim()) {
+              a.setCustomValidity('Write your reasoning.');
+              a.oninput = () => a.setCustomValidity('');
+              a.reportValidity();
+              return;
+            }
+          fn();
+        };
+        if (used) {
+          task.focus();
+          task.scrollIntoView({ block: 'start' });
+        }
+      }
+      function begin() {
+        rows = [
+          [0, 80],
+          [2, 68],
+        ];
+        log = [];
+        used = 0;
+        possible = [true, true];
+        seen = {};
+        first = null;
+        record(
+          'Colour cue v1 | fixed simulation | time in min and temperature in °C\nRehearsal air 20 °C. Free P0 80 at 0, P1 68 at 2. Probe bound ±1.5 °C.',
+        );
+        draw();
+        plan();
+      }
+      const choices =
+        '<option>A · steady drop</option><option>B · fixed fraction of gap</option><option>Other · explain below</option>';
+      function plan() {
+        screen(
+          '<h2>Design a test · ' +
+            (2 - used) +
+            ' left</h2><p>A loses the same number of degrees every two minutes. B loses the same fraction of the gap above room temperature. Both match the calibration. Choose one as your favourite and treat the other as its rival.</p><label>Time (min)<select id="when"><option>4</option><option>6</option><option>8</option></select></label><button type="button" id="compare">Compare forecasts</button><div id="pair" role="status"></div><label>Favourite<select id="fav">' +
+            choices +
+            '</select></label>' +
+            box(
+              'why',
+              'Why this time? What reading would count against your favourite? If proposing another model, include its forecast and rival.',
+            ) +
+            '<p>Taking a reading locks both displayed forecasts and your claim.</p>',
+          'Take reading · 1 run',
+          () => {
+            const t = +read('when'),
+              pred = physics(t),
+              y = measure(t, seen[t] || 0);
+            seen[t] = (seen[t] || 0) + 1;
+            used++;
+            rows.push([t, y]);
+            possible = possible.map((p, i) => p && fits(y, pred[i]));
+            const result =
+              'P' +
+              (used + 1) +
+              ' at ' +
+              t +
+              ' min = ' +
+              y.toFixed(1) +
+              ' °C. Residuals (reading minus prediction) for A and B are ' +
+              pred.map((x) => (y - x).toFixed(3)).join(' and ') +
+              ' °C. All tests combined. ' +
+              verdict(...possible);
+            record(
+              'Locked run ' +
+                used +
+                ' of 2 | ' +
+                read('fav') +
+                ' | ' +
+                read('why') +
+                '\n' +
+                el('pair').textContent +
+                '\n' +
+                result,
+            );
+            draw();
+            revise(result);
+          },
+        );
+        function show() {
+          let t = +read('when'),
+            [a, b] = physics(t);
+          el('pair').textContent =
+            t +
+            ' min forecasts · A ' +
+            a.toFixed(3) +
+            ' °C · B ' +
+            b.toFixed(3) +
+            ' °C. ' +
+            (seen[t] ? 'Repeat to check scatter.' : 'New time.');
+        }
+        el('when').onchange = show;
+        el('compare').onclick = () => {
+          show();
+          el('pair').textContent +=
+            ' Gap ' + Math.abs(physics(+read('when'))[0] - physics(+read('when'))[1]).toFixed(3) + ' °C.';
+        };
+        show();
+      }
+      function revise(result) {
+        screen(
+          '<h2>Review your claim</h2><div class="reading">' +
+            result +
+            '</div>' +
+            (used < 2
+              ? '<button type="button" id="again">Plan another run · 1 left</button>'
+              : '<p>Runs exhausted. A limited conclusion is valid.</p>') +
+            '<label>Revised model<select id="model">' +
+            choices +
+            '<option>Unresolved</option></select></label>' +
+            box('evidence', 'Cite a point ID and explain your decision or its limits.') +
+            box('next', 'What would you test next?'),
+          'Lock model and move rooms',
+          () => {
+            record(
+              'Revision | ' + read('model') + ' | ' + read('evidence') + '\nNext test | ' + read('next'),
+            );
+            forecast(false, el('model').selectedIndex);
+          },
+        );
+        if (used < 2) el('again').onclick = plan;
+      }
+      function forecast(practice, choice) {
+        const ambiguous = possible.every(Boolean);
+        const air = practice ? 22 : 25;
+        const start = practice ? 72 : 75;
+        const [a, b] = physics(6, air, start);
+        const prompt = ambiguous
+          ? 'Both models still fit the rehearsal. Give both forecasts. If either allows the cue to fail, hold it.'
+          : 'Use the model supported by the rehearsal. If you proposed another model, explain it for instructor review.';
+        screen(
+          '<h2>' +
+            (practice ? 'Practice · new room' : 'Show night') +
+            '</h2><p>Air is now ' +
+            air +
+            ' °C. The same bath starts at ' +
+            start +
+            ' °C. After 6 min, can Jo count on a probe reading of at least 48 °C? Assume unchanged cooling properties.</p><p>' +
+            prompt +
+            ' Predict each required temperature within 0.5 °C, give the exact probe error bound and explain your advice.</p>' +
+            (ambiguous ? num('alt', 'A · steady drop (°C)') : '') +
+            num('x', ambiguous ? 'B · fixed fraction (°C)' : 'True bath temperature (°C)') +
+            num('u', 'Probe bound (± °C)') +
+            '<label>Advice<select id="cue" required><option value="">Choose your advice</option><option>Release cue</option><option>Hold cue</option></select></label>' +
+            box('reason', 'Explain your calculation and uncertainty.'),
+          'Send advice to Jo',
+          () => {
+            const x = +read('x'),
+              u = +read('u'),
+              other = ambiguous ? +read('alt') : null;
+            const [bOK, boundOK] = check(x, u, b);
+            const timesOK = bOK && (!ambiguous || check(other, u, a)[0]);
+            const lowest = ambiguous ? Math.min(a, b) : b;
+            const safe = lowest - 1.5 >= 48;
+            const estimated = (ambiguous ? Math.min(other, x) : x) - u;
+            const adviceOK = (read('cue') === 'Release cue') === safe && estimated >= 48 === safe;
+            const revisionOK = practice || choice === (ambiguous ? 3 : 1);
+            const outcomeOK = timesOK && boundOK && adviceOK && revisionOK;
+            const status = [
+              'Temperature ' + (timesOK ? 'passes.' : 'needs review.'),
+              'Probe bound ' + (boundOK ? 'passes.' : 'needs review.'),
+              adviceOK ? 'Advice supported.' : 'Compare the lowest possible reading with 48 °C.',
+              revisionOK
+                ? ''
+                : choice === 2
+                  ? 'Alternative model pending instructor review.'
+                  : 'Check your revised model against the rehearsal readings.',
+            ]
+              .filter(Boolean)
+              .join(' ');
+            const title = !outcomeOK
+              ? 'Jo pauses for a check'
+              : ambiguous
+                ? 'Good call. Jo needs another rehearsal'
+                : safe
+                  ? 'Jo gets the colour change'
+                  : 'Good call. Jo holds the cue';
+            const evidence = ambiguous
+              ? 'Your readings support both rivals. A predicts ' +
+                a +
+                ' °C and B predicts ' +
+                b.toFixed(1) +
+                ' °C. A longer rehearsal could distinguish them. Hold the cue until the evidence is stronger.'
+              : 'Only B fits all the rehearsal readings. ' +
+                (safe
+                  ? 'The lowest possible probe reading clears 48 °C. Release the cue.'
+                  : 'The probe might read below 48 °C. Hold the cue.');
+            const explanation =
+              'Our simulation loses heat in proportion to the temperature gap. Every 2 min the gap retains 48/60 = 0.8 of its previous size. Under B, the bath reaches ' +
+              air +
+              ' + ' +
+              (start - air) +
+              ' × 0.8³ = ' +
+              b.toFixed(1) +
+              ' °C. A probe could read ' +
+              (b - 1.5).toFixed(1) +
+              ' to ' +
+              (b + 1.5).toFixed(1) +
+              ' °C.';
+            if (!practice) first = status + ' ' + title + '.';
+            record(
+              (practice ? 'Practice' : 'First submission') +
+                ' | air ' +
+                air +
+                ', initial ' +
+                start +
+                ', t 6 | ' +
+                (ambiguous ? 'A ' + other + ', B ' : '') +
+                x +
+                ' °C | probe ±' +
+                u +
+                ' °C | ' +
+                read('cue') +
+                ' | ' +
+                read('reason') +
+                '\n' +
+                status +
+                '\n' +
+                title +
+                '. ' +
+                evidence +
+                ' ' +
+                explanation +
+                ' Reasoning pending instructor review.',
+            );
+            task.innerHTML =
+              '<h2>' +
+              title +
+              '</h2><div class="reading">' +
+              status +
+              '</div>' +
+              (practice ? '<p>First submission · ' + first + '</p>' : '') +
+              '<p>' +
+              evidence +
+              '</p><p>' +
+              explanation +
+              '</p><p>This assumes steady air, negligible evaporation and uniform temperature. Other curves could fit these few readings. Even here, a larger heat capacity and a proportionally larger heat leak would give the same curve.</p>' +
+              (practice
+                ? '<p>Save the notebook before restarting with a new test plan.</p>'
+                : '<button id="practice">Try another room · practice only</button>');
+            task.focus();
+            task.scrollIntoView({ block: 'start' });
+            if (!practice) el('practice').onclick = () => forecast(true, choice);
+          },
+        );
+      }
+      el('save').onclick = () => {
+        let a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([log.join('\n\n')], { type: 'text/plain;charset=utf-8' }));
+        a.download = 'colour-cue.txt';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      };
+      el('reset').onclick = () => {
+        if (confirm('Clear this notebook and restart?')) {
+          begin();
+          window.scrollTo(0, 0);
+        }
+      };
+      begin();
+    </script>
+  </body>
+</html>

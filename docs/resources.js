@@ -3,6 +3,19 @@ const bandFoldingLecture = 'https://ph7klw76.github.io/SIF3008/docs/electronic-s
 // Keep IDs stable so that saved items and shared links continue to work.
 const resources = [
   {
+    id: 'physics-discovery-game', category: 'Active learning', icon: 'game', format: 'Codex skill + master prompt',
+    title: 'Build a physics discovery game',
+    summary: 'Turn any physics topic into a mystery. Students choose an experiment, challenge a rival model and defend a prediction.',
+    keywords: 'creative learning, critical thinking, inquiry, game-based learning, simulation, undergraduate, uncertainty, The Unknown Universe, the late signal, cooling curves, the colour cue, SKILL.md',
+    heading: 'Try it in class',
+    steps: [
+      'Give pairs the 100 m cable reading in The late signal. Before they spend a test, ask which cable length could expose a wrong assumption.',
+      'Have one student defend each explanation. Ask them to swap roles if the reading contradicts their model. Which observation changed their minds?',
+      'Collect a forecast for the unseen cable and a range of plausible readings. Ask whether a third explanation could still fit.',
+    ],
+    links: [['Teaching notes', 'docs/physics-discovery-game/guide.md'], ['Play The Unknown Universe', 'https://ph7klw76.github.io/physcis_game/']]
+  },
+  {
     id: 'interactive-video', category: 'Active learning', icon: 'play', format: 'Tutorial',
     title: 'Interactive YouTube lessons',
     summary: 'Pause a “free energy” video and ask students to find the missing energy input.',

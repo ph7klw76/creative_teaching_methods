@@ -10,6 +10,7 @@ Practical activities for university physics educators. Ask students to test a cl
 
 ## Plan your next class
 
+- **Build a discovery game.** [Enter a physics topic](https://ph7klw76.github.io/creative_teaching_methods/#physics-discovery-game), give the class two rival explanations and ask which measurement could change their minds.
 - **Start a discussion.** Pause a [video demonstration](creative_interactive_youtube.md) and ask pairs to account for every energy input.
 - **Run a one-week investigation.** Give teams the [quantum dot handout](The%20Quantum%20Dot%20Solar%20Concentrator%20Mystery%20%281%29.pdf) and ask them to propose a measurement that distinguishes two explanations.
 - **Check understanding before students leave.** Adapt the [five-question exit quiz](https://ph7klw76.github.io/creative_teaching_methods/#exit-quiz) to one learning outcome.
@@ -24,9 +25,25 @@ Select a resource title for the original material or the last column for a short
 
 | Resource | Classroom use | On the site |
 | --- | --- | --- |
+| [Build a physics discovery game](docs/physics-discovery-game/guide.md) | Use a Codex skill and master prompt to turn a topic into an experiment with competing models and a blind forecast. | [Game builder ↗](https://ph7klw76.github.io/creative_teaching_methods/#physics-discovery-game) |
 | [Interactive YouTube lessons](creative_interactive_youtube.md) | Pause a “free energy” video and ask students to find the missing energy input. | [Tutorial ↗](https://ph7klw76.github.io/creative_teaching_methods/#interactive-video) |
 | [The quantum dot mystery](PBL.md) | Give teams one week to explain why a solar concentrator falls short of its design. | [Case study ↗](https://ph7klw76.github.io/creative_teaching_methods/#quantum-dots) |
 | [Random name picker](pickname.md) | Invite a different student or group to share each time, without repeats in a round. | [Classroom tool ↗](https://ph7klw76.github.io/creative_teaching_methods/#name-picker) |
+
+#### Physics discovery game · Skill and master prompt
+
+**[Download the complete skill (ZIP)](https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game.zip)** · [Read SKILL.md](.agents/skills/physics-discovery-game/SKILL.md) · [Copy the master prompt](docs/physics-discovery-game/master-prompt.txt) · [Customise the prompt](https://ph7klw76.github.io/creative_teaching_methods/#physics-discovery-game)
+
+Extract the folder into `.agents/skills/` in your project. Open the project in Codex and try this request, or use the full master prompt above with a different topic.
+
+```text
+Use $physics-discovery-game to build a first-year investigation of cooling curves.
+Give pairs two readings that fit two models and a limited choice of measurement times.
+Ask what would rule out their favourite explanation. Change the room temperature
+for the final forecast. Include a separate instructor key and a tested local preview.
+```
+
+Try [The late signal](https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game/play.html) for a three-minute introduction or [The colour cue](https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game/cooling.html) for the cooling investigation. The [teaching notes](docs/physics-discovery-game/guide.md) include answers and a rubric. [The Unknown Universe](https://ph7klw76.github.io/physcis_game/) shows the approach across ten connected missions.
 
 ### Simulations
 
@@ -95,3 +112,5 @@ For more examples, see the [prompt collection](teaching-prompts.txt), [reflectio
 [Suggest a change](https://github.com/ph7klw76/creative_teaching_methods/issues/new) or open a pull request. Include a learning outcome, what students will do and how you will check their understanding. Use fictional examples for class lists.
 
 The site is plain HTML, CSS and JavaScript in [docs](docs/). Open [index.html](docs/index.html) locally to preview it. To add an activity, edit [resources.js](docs/resources.js) and the directory above. Keep existing resource IDs so shared links and bookmarks still work.
+
+The discovery game skill and its master prompt live in [the skill folder](.agents/skills/physics-discovery-game/). After editing them, run `python tools/package_game.py` to refresh the public files and the offline prompt builder. Run `python tools/package_game.py --check` to detect mismatches. See the [browser test](tools/check_game.cjs) for the local and published checks.

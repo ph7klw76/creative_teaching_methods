@@ -1,0 +1,101 @@
+* { box-sizing:border-box }
+:root { --night:#061424; --deep:#102840; --line:#2c4a61; --white:#f3f8ff; --ink:#11263c; --green:#82f4d6; --blue:#173fba }
+body { background:var(--night); color:var(--white); margin:0 auto; width:min(1120px,92%); font:16px/1.5 "Segoe UI",Arial,sans-serif }
+[hidden] { display:none !important }
+a { color:inherit; text-underline-offset:4px }
+a:hover { color:var(--green) }
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible { outline:3px solid #f49c39; outline-offset:3px }
+header,footer,.meter,.buttons { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px }
+header { border-bottom:1px solid var(--line); padding:20px 0; font-size:15px; font-weight:600 }
+header a:first-child { display:flex; align-items:center; gap:10px; font-size:17px; text-decoration:none }
+header img { filter:brightness(1.9) }
+header a:last-child { color:#b5ccf7 }
+.mission { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; margin:26px 0 }
+.sea { width:100%; grid-column:2; grid-row:1 }
+.story { grid-row:1; grid-column:1 }
+.kicker { font:600 12px/1.4 ui-monospace,Consolas,monospace; text-transform:uppercase; letter-spacing:1.6px; color:var(--green) }
+h1,h2,p { margin:0 }
+h1,h2 { font:500 clamp(38px,5.4vw,72px)/1.08 Georgia,serif; letter-spacing:-.04em }
+h1 { margin:8px 0 12px }
+h1 em { color:var(--green) }
+h2 { font-size:clamp(29px,2.8vw,37px); margin:9px 0 18px }
+#step:focus { outline:none }
+.story p:last-child { color:#c1d6e7; font-size:17px; max-width:59ch }
+strong { color:white }
+.bench { display:grid; grid-template-columns:1.18fr 1fr; gap:22px; align-items:start }
+.task,aside { border-radius:19px; padding:clamp(19px,2.7vw,34px); min-width:0 }
+.task { background:#fcfcf8; color:var(--ink) }
+.task .kicker { color:#2257a0 }
+.rivals,.predictions,.lengths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.rivals { margin-bottom:18px }
+#recap { margin-bottom:15px; font-size:15px; font-weight:600; color:#114d58 }
+.rivals p { font-size:15px; border-left:3px solid var(--blue); background:#ebf1ff; padding:11px 12px; border-radius:0 8px 8px 0 }
+.rivals p:last-child { border-color:#057762; background:#e2f7ef }
+.rivals b { display:block; margin-bottom:3px }
+fieldset { padding:0; margin:18px 0 13px; border:0; min-width:0 }
+label,legend { font-size:14px; font-weight:650; display:block }
+legend { padding:0; margin-bottom:6px }
+small { font-size:13px; font-weight:400 }
+.lengths { grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px }
+.lengths label { position:relative }
+.lengths input { position:absolute; width:1px; height:1px; opacity:0 }
+.lengths span { cursor:pointer; display:block; text-align:center; padding:10px 0; border-radius:8px; border:1px solid #95a7b5; background:white }
+.lengths input:checked + span { color:white; background:var(--ink); border-color:var(--ink) }
+.lengths input:focus-visible + span { outline:3px solid #dd7120; outline-offset:2px }
+.lengths input:disabled + span { color:#68737b; text-decoration:line-through; cursor:default; background:#eaeef1 }
+input:not([type=radio]),select { margin:5px 0 0; min-height:43px; width:100%; font:400 16px/1.42 "Segoe UI",Arial,sans-serif; border-radius:7px; border:1px solid #95a7b5; background:white; color:var(--ink); padding:8px 10px }
+details { font-size:15px; margin:9px 0 13px }
+summary { padding:5px 0; color:var(--blue); cursor:pointer; font-weight:600 }
+button,.action { display:inline-flex; padding:12px 18px; font:600 15px/1.4 "Segoe UI",Arial,sans-serif; color:white; background:var(--blue); border-radius:9px; cursor:pointer; text-decoration:none; border:1px solid transparent; align-items:center; justify-content:center }
+button:hover,.action:hover { background:#102c8d; color:white }
+form button,.buttons,.quiet { margin-top:18px }
+.buttons { justify-content:flex-start }
+.buttons button + button,.action { color:var(--blue); background:white; border:1px solid #b6c3eb }
+.buttons button + button:hover,.action:hover { background:#e9f0ff }
+.buttons button.only { background:var(--blue); color:white }
+#result p,#debrief p,#transfer p,#transfer label { margin:14px 0 }
+#transfer .predictions label { margin:0 }
+#result p:first-child,#debrief p:first-child { font-weight:600; font-size:18px }
+aside { border:1px solid var(--line); background:linear-gradient(158deg,#122d47,#0c2036) }
+.meter { margin-bottom:28px }
+#budget { color:#ffe0a4; font-weight:600; font-size:14px }
+#evidence { font:500 17px/1.3 "Segoe UI",Arial,sans-serif; letter-spacing:0; margin:0; color:#ccdfef }
+#reading { font:500 48px/1.15 ui-monospace,Consolas,monospace; color:#f8ffff; margin:3px 0 15px }
+#reading span { font-size:22px; color:var(--green) }
+#scope { display:block; width:100%; background:#071a2d; border-radius:9px; margin-bottom:12px }
+.legend,#saved,footer { font-size:14px; color:#bfd4e6 }
+table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums; margin:22px 0 10px }
+caption { text-align:left; font-size:17px; font-weight:600; margin-bottom:6px }
+th,td { padding:8px 0; border-bottom:1px solid #37556a; text-align:right }
+th:first-child { text-align:left }
+thead th { font-size:14px; color:#c0d4e6 }
+tbody td:last-child { color:var(--green); font-weight:600 }
+.quiet { border:1px solid #6687a0; background:transparent }
+.quiet:hover { background:#1c4264 }
+#saved:not(:empty) { margin-top:10px }
+footer { padding:25px 0 32px }
+@media (max-width:820px) {
+  .bench { grid-template-columns:1fr }
+  .mission { grid-template-columns:1fr; position:relative; margin:20px 0 }
+  .sea { display:none }
+  .story p:last-child { font-size:16px }
+  .meter { margin-bottom:14px }
+  #scope { max-width:520px }
+  .buttons > *,form button { flex-grow:1; width:100% }
+}
+@media (max-width:540px) {
+  .rivals { grid-template-columns:1fr; gap:6px }
+  .rivals b { display:inline; margin-right:6px }
+  header { gap:10px; padding:14px 0 }
+  header a:first-child { font-size:15px }
+  .lengths span,.predictions label { font-size:13px }
+  .task,aside { padding:17px }
+  h2 { font-size:28px }
+}
+@media print {
+  body,.task,aside,.rivals p { color:black; background:white }
+  body { width:auto }
+  .sea,button,.action,#scope,footer,header { display:none }
+  .bench,.mission { display:block }
+  * { color:black !important }
+}

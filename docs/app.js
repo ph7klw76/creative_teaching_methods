@@ -2,6 +2,7 @@
 
 const $ = selector => document.querySelector(selector);
 const shapes = {
+  game: '<path d="M8 5h8c3 0 4 2 5 6l1 6c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-6c1-4 2-6 5-6Z"/><path d="M6 10.5h4M8 8.5v4m7-1h.2m2.3-2.3h.2"/>',
   search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
   bookmark: '<path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5z"/>',
   down: '<path d="M12 3v18m-7-7 7 7 7-7"/>',
@@ -186,6 +187,7 @@ function renderRoute() {
       }
     };
     if (item.id === 'name-picker') setupPicker();
+    if (item.id === 'physics-discovery-game') setupDiscovery($('#activity'));
     if (item.id === 'university-physics-course') setupCourse(item);
   } else {
     modal.close();

@@ -10,3 +10,9 @@ I want to redesign assignments that are easily completed by AI. Can you analyze 
 Act as my professor and grade my assignment according to the rubric. [Upload docs]
 
 Guide me by asking open-ended questions to encourage reflection, critical thinking, and application of knowledge. Do not lecture or list facts unless I request clarification. Begin by asking me about the notes I uploaded. [Upload docs]
+
+
+Use $physics-discovery-game to build a playable undergraduate investigation on [physics topic]. Give students two plausible explanations, a limited experiment budget and a prediction to defend on an unseen case. Ask them to record what would change their minds before they take the decisive measurement.
+
+Customise the game and get the skill at https://ph7klw76.github.io/creative_teaching_methods/#physics-discovery-game
+Full master prompt at https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game/master-prompt.txt

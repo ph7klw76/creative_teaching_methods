@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The late signal · Physics discovery game</title>
+  <meta name="description" content="Test two explanations for a late pulse. A three-minute undergraduate physics investigation about evidence, uncertainty and prediction.">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="play.css">
+  <script defer src="play.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../index.html#physics-discovery-game"><img src="../mark.svg" width="29" height="29" alt=""> Creative Teaching Methods</a>
+    <a href="../index.html#physics-discovery-game">Build your own game ↗</a>
+  </header>
+  <main>
+    <section aria-labelledby="title" class="mission">
+      <svg class="sea" viewBox="0 0 570 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#4edce7" stop-opacity=".45"/><stop offset="1" stop-color="#4edce7" stop-opacity="0"/></linearGradient>
+          <radialGradient id="halo"><stop stop-color="#80fcee" stop-opacity=".63"/><stop offset="1" stop-color="#60dce9" stop-opacity="0"/></radialGradient>
+          <pattern id="mesh" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V0H26" stroke="#5ab3d0" opacity=".17" fill="none"/></pattern>
+        </defs>
+        <path fill="url(#mesh)" d="M40 38H550V200H40Z"/>
+        <path fill="url(#beam)" d="M354 44L255 191H478L382 44Z"/>
+        <path d="M10 47Q65 37 110 45T200 45T290 45T380 45T470 45T560 45" stroke="#73bbd9" fill="none"/>
+        <path d="M281 30h52l13-19h42l8 10h55l-21 24H300Z" fill="#5289a5"/>
+        <path d="M359 11V0M373 11V4M341 25h47" stroke="#aaeff5" stroke-width="3"/>
+        <path d="M10 199L95 174l42 5 83-32 74 10 72 23 41-10 75 3 80-52V220H10" fill="#11324c"/>
+        <path d="M10 199L95 174l42 5 83-32 74 10 72 23 41-10 75 3 80-52" stroke="#457596" stroke-width="2" fill="none"/>
+        <path d="M371 46C369 110 329 67 307 127S213 106 194 143" stroke="#73ebdc" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
+        <circle cx="194" cy="137" r="49" fill="url(#halo)"/>
+        <g stroke="#78eee0" fill="none"><circle cx="194" cy="137" r="22"/><circle cx="194" cy="137" r="40" opacity=".6"/><circle cx="194" cy="137" r="63" opacity=".35"/></g>
+        <path d="M177 164l11-25h12l13 17" stroke="#c2edf6" stroke-width="4" fill="none"/>
+        <circle cx="194" cy="137" r="7" fill="#89ffdd"/>
+        <circle cx="307" cy="127" r="5" fill="#ffce82"/>
+      </svg>
+      <div class="story">
+        <p class="kicker">Offshore observatory &nbsp; / &nbsp; <span id="scenario"></span></p>
+        <h1 id="title">The late <em>signal</em></h1>
+        <p>Two seabed sensors disagree on when a wave arrived. A pulse normally takes <strong>5 ns per metre</strong>. The new 100 m link takes <strong>600 ns</strong>. Find the delay before the next recording.</p>
+      </div>
+    </section>
+
+    <div class="bench">
+      <section class="task" aria-labelledby="step">
+        <p class="kicker" id="phase">01 &nbsp; / &nbsp; Design a test</p>
+        <h2 id="step" tabindex="-1">Which cable will you test?</h2>
+        <div class="rivals">
+          <p><b>A · Receiver</b>Normal cable, plus a fixed 100 ns wait at the receiver.</p>
+          <p><b>B · Cable</b>No extra wait, but each metre takes 20% longer.</p>
+        </div>
+        <p id="recap" hidden></p>
+        <form id="test">
+          <p>Keep the receiver and cable type fixed. Choose a length and predict both times before sending a pulse. Each test uses one spare. The meter can be off by up to 5 ns.</p>
+          <fieldset>
+            <legend>Spare cable length</legend>
+            <div class="lengths">
+              <label><input required type="radio" name="length" value="25"><span>25 m</span></label>
+              <label><input required type="radio" name="length" value="95"><span>95 m</span></label>
+              <label><input required type="radio" name="length" value="105"><span>105 m</span></label>
+              <label><input required type="radio" name="length" value="175"><span>175 m</span></label>
+            </div>
+          </fieldset>
+          <div class="predictions">
+            <label>A forecast (ns)<input name="a" type="number" inputmode="decimal" min="0" step="any" required></label>
+            <label>B forecast (ns)<input name="b" type="number" inputmode="decimal" min="0" step="any" required></label>
+          </div>
+          <details><summary>Need a starting point?</summary><p>At normal speed a 10 m cable takes 50 ns. For A, add the same wait once. For B, add one fifth of the travel time. Which setting makes the forecasts farthest apart?</p></details>
+          <label>What result would change your mind? <small>(optional)</small><input name="plan" maxlength="300" autocomplete="off"></label>
+          <button type="submit">Send pulse · 1 test</button>
+        </form>
+
+        <section id="result" hidden>
+          <p id="test-report"></p>
+          <p id="comparison"></p>
+          <p id="advice"></p>
+          <div class="buttons">
+            <button id="another">Use the second test</button>
+            <button id="proceed">Make a final prediction</button>
+          </div>
+        </section>
+
+        <form id="transfer" hidden>
+          <p id="assignment"></p>
+          <label>Which explanation fits all your tests?
+            <select required name="claim">
+              <option value="">Choose from the evidence</option>
+              <option value="A">A · Receiver only</option>
+              <option value="B">B · Cable only</option>
+              <option value="AB">Both still fit</option>
+            </select>
+          </label>
+          <div class="predictions">
+            <label><span id="prediction-label">Nominal delay (ns)</span><input name="first" type="number" inputmode="decimal" min="0" step="any" required></label>
+            <label id="second" hidden>B delay (ns)<input name="second" type="number" inputmode="decimal" min="0" step="any" disabled required></label>
+          </div>
+          <label>Which reading best supports your decision? <small>(optional)</small><input name="reason" maxlength="300" autocomplete="off"></label>
+          <button id="commit">Lock prediction</button>
+        </form>
+
+        <section id="debrief" hidden>
+          <p id="consequence"></p>
+          <p id="math"></p>
+          <p id="rationale"></p>
+          <p id="practice-feedback"></p>
+          <div class="buttons">
+            <button id="practice">Practise with another length</button>
+            <a class="action" id="next" href="play.html">New case →</a>
+          </div>
+        </section>
+      </section>
+
+      <aside aria-labelledby="evidence">
+        <div class="meter"><span class="kicker">Signal log</span><span id="budget">2 tests left</span></div>
+        <h2 id="evidence">Reference pulse</h2>
+        <p id="reading">600 <span>ns</span></p>
+        <svg id="scope" aria-hidden="true" viewBox="0 0 430 138"></svg>
+        <p class="legend">One-way time in nanoseconds (ns). The dashed line marks the exact 600 ns reference. The peak marks the latest reading. Each simulated spare reading has a maximum error of ±5 ns.</p>
+        <table>
+          <caption>Evidence notebook · ns</caption>
+          <thead><tr><th scope="col">Length</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Reading</th></tr></thead>
+          <tbody id="rows"><tr><th scope="row">100 m</th><td>600</td><td>600</td><td>600</td></tr></tbody>
+        </table>
+        <p class="legend">A and B show the models’ predicted times. A model fits a spare if its prediction is within 5 ns of the reading, including the endpoints.</p>
+        <button id="export" class="quiet">Save notebook (.json) ↓</button>
+        <p id="saved" role="status"></p>
+      </aside>
+    </div>
+    <noscript>Enable JavaScript to send pulses. <a href="guide.md">Read the teaching notes</a> for the paper activity.</noscript>
+  </main>
+  <footer><span>Simulated data · No sign-in · About 3 minutes</span><a href="https://github.com/ph7klw76/creative_teaching_methods/blob/main/docs/physics-discovery-game/guide.md">Instructor key · spoilers ↗</a></footer>
+</body>
+</html>

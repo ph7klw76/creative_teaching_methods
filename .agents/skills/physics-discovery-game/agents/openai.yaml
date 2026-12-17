@@ -1,0 +1,4 @@
+interface:
+  display_name: "Physics Discovery Game"
+  short_description: "Build physics games around experiments and rival models"
+  default_prompt: "Use $physics-discovery-game to turn my physics topic into a playable investigation where students test competing explanations and defend a prediction."

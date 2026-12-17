@@ -9,9 +9,10 @@
   <meta property="og:description" content="A practical teaching library for university physics educators.">
   <meta property="og:image" content="https://ph7klw76.github.io/creative_teaching_methods/physics.webp">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="resources.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=discovery1">
+  <script defer src="resources.js?v=discovery1"></script>
+  <script defer src="physics-discovery-game/builder.js"></script>
+  <script defer src="app.js?v=discovery1"></script>
   <script defer src="stars.js"></script>
 </head>
 <body id="top">
@@ -38,6 +39,7 @@
           <a class="button primary" href="#library">Explore resources <span data-icon="down"></span></a>
           <button id="random"><span data-icon="shuffle"></span> Surprise me</button>
         </div>
+        <a class="discovery-shortcut" href="#physics-discovery-game"><span data-icon="game"></span> Build a physics discovery game <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <section id="library" aria-labelledby="heading">
@@ -64,6 +66,65 @@
     <button id="close" aria-label="Close" autofocus><span data-icon="x"></span></button>
     <div id="detail"></div>
   </dialog>
+  <template id="discovery-builder">
+    <div class="game-kit">
+      <a class="button primary" href="physics-discovery-game.zip" download>Download skill (ZIP) ↓</a>
+      <a href="https://github.com/ph7klw76/creative_teaching_methods/blob/main/.agents/skills/physics-discovery-game/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
+      <a href="physics-discovery-game/master-prompt.txt" download>Master prompt (.txt) ↓</a>
+    </div>
+    <details class="game-help">
+      <summary>How to use the skill and master prompt</summary>
+      <ol>
+        <li>Unzip the download. Copy the whole <code>physics-discovery-game</code> folder into <code>.agents/skills/</code> in your Codex project. <a href="physics-discovery-game/SKILL.md.txt" download="SKILL.md">Download SKILL.md alone</a> to inspect the instructions.</li>
+        <li>Enter a topic below. Copy your prompt into Codex with any course materials you have permission to share. You can also use the prompt alone in a coding assistant.</li>
+        <li>Run the preview. Try a test that separates the models and one that leaves both plausible. Check the instructor key before assigning the game.</li>
+      </ol>
+    </details>
+    <div class="game-brief">
+      <h3>Make a master prompt</h3>
+      <label>Physics topic<input name="topic" placeholder="e.g. Diffraction through a single slit" required autocomplete="off"></label>
+      <div class="game-presets" role="group" aria-label="Example topics">
+        <button type="button">Pendulum clocks</button>
+        <button type="button">Thermal conduction</button>
+        <button type="button">Quantum tunnelling</button>
+      </div>
+      <details class="game-options">
+        <summary>Tailor the class, mission and story</summary>
+        <div class="game-fields">
+          <label>Student level<input name="level" placeholder="Undergraduate"></label>
+          <label>Time available<input name="time" placeholder="30 minutes"></label>
+          <label>What should students be able to explain?<textarea name="goal" rows="2" placeholder="Optional learning outcome or misconception"></textarea></label>
+          <label>Mission format<select name="format">
+            <option value="">One investigation</option>
+            <option value="Make a short 5-minute challenge with one controlled comparison and one blind forecast.">5-minute challenge</option>
+            <option value="Build three connected missions with progressively less guidance.">Three linked missions</option>
+            <option value="Build a ten-mission campaign like The Unknown Universe. Vary the scientific decision in each mission. Include research goals, adaptive practice, progress tracking, achievements for good reasoning and an optional rival using the same evidence and budget.">Ten-mission campaign</option>
+          </select></label>
+          <label>Story format<select name="media">
+            <option value="">Text and interactive visuals</option>
+            <option value="Stage the incident inside the simulation with a skippable briefing, a success scene and a recovery scene. Include equivalent text.">In-game scenes</option>
+            <option value="Produce original cinematic video with an opening, a distinct briefing and two outcome clips per mission, each shorter than 120 seconds. Launch the matching briefing on entry. Supply captions, transcripts, skip and replay controls and a text fallback. Verify every clip and disclose any unrendered media.">Cinematic campaign</option>
+          </select></label>
+          <label>Story, prerequisites or other constraints<textarea rows="2" name="notes" placeholder="Optional setting, course materials, devices or tools"></textarea></label>
+        </div>
+      </details>
+      <div class="game-actions">
+        <button class="primary" type="button" data-copy>Copy prompt</button>
+        <button type="button" data-save>Save prompt (.txt)</button>
+      </div>
+      <div class="game-status" role="status"></div>
+      <details class="game-preview">
+        <summary>Preview prompt</summary>
+        <textarea readonly aria-label="Generated master prompt" rows="11"></textarea>
+      </details>
+      <small>Only the topic is required. Edits stay in this tab until you close the resource.</small>
+    </div>
+    <a class="demo-link" href="physics-discovery-game/play.html" target="_blank" rel="noopener">
+      <span>Play The late signal ↗</span>
+      <span>A 3-minute experiment · Two tests to find a timing fault</span>
+    </a>
+    <a class="example-link" href="physics-discovery-game/cooling.html" target="_blank" rel="noopener">See a game made with the skill · Cooling curves ↗</a>
+  </template>
   <template id="course-tools">
     <a class="button primary" href="university-physics-course.zip" download>Download skill (ZIP) <span data-icon="down">↓</span></a>
     <a class="button" href="https://github.com/ph7klw76/creative_teaching_methods/blob/main/docs/interactive-physics-course.md" target="_blank" rel="noopener">Course guide ↗</a>

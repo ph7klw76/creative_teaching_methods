@@ -5,7 +5,7 @@ const resources = [
   {
     id: 'physics-discovery-game', category: 'Active learning', icon: 'game', format: 'Codex skill + master prompt',
     title: 'Build a physics discovery game',
-    summary: 'Turn any physics topic into a mystery. Students choose an experiment, challenge a rival model and defend a prediction.',
+    summary: 'Play The Unknown Universe, then use the skill and master prompt to build a scientific mystery around your own physics topic.',
     keywords: 'creative learning, critical thinking, inquiry, game-based learning, simulation, undergraduate, uncertainty, The Unknown Universe, the late signal, cooling curves, the colour cue, SKILL.md',
     heading: 'Try it in class',
     steps: [
@@ -13,7 +13,7 @@ const resources = [
       'Have one student defend each explanation. Ask them to swap roles if the reading contradicts their model. Which observation changed their minds?',
       'Collect a forecast for the unseen cable and a range of plausible readings. Ask whether a third explanation could still fit.',
     ],
-    links: [['Teaching notes', 'docs/physics-discovery-game/guide.md'], ['Play The Unknown Universe', 'https://ph7klw76.github.io/physcis_game/']]
+    links: [['Teaching notes', 'docs/physics-discovery-game/guide.md']]
   },
   {
     id: 'interactive-video', category: 'Active learning', icon: 'play', format: 'Tutorial',

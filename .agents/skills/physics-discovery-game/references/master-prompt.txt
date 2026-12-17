@@ -4,6 +4,8 @@ Physics topic — [your physics topic]
 
 I want students to decide what evidence could change their minds. Use my course materials and constraints where supplied. If the topic is broad, choose a tractable puzzle within it. Unless I specify otherwise, make one 30-minute browser mission for undergraduates. State sensible assumptions and proceed. If no topic has been given, ask for it.
 
+Example of the game design — The Unknown Universe (https://ph7klw76.github.io/physcis_game/). Its ten missions connect a rescue story to experimental choices, rival models and blind predictions. Adapt that structure to my topic and requested duration with an original story.
+
 1. Open with an original incident. Someone must act on a prediction. Show an anomalous reading and two plausible explanations that fit it. Give the student a concrete role, a free first observation and a clear next action. Conceal the governing equation and the answer until debrief. Use real physics unless I explicitly request a fictional law.
 
 2. Build the experiment. Let students change a variable, hold others fixed, take measurements, repeat trials and inspect an accessible plot, table and notebook. Label units and simulated data. Model uncertainty and a relevant source of error. Give choices a visible cost and reserve enough budget to finish. Use reproducible scenarios. Make sure a weak test and an affordable decisive test both exist, or explicitly teach why the evidence is insufficient.

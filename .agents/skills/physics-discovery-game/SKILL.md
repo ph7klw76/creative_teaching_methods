@@ -7,6 +7,8 @@ description: Create, adapt or test playable undergraduate physics discovery game
 
 Make the player's most valuable move a scientific decision. Ask **“What could we measure that would make us change our minds?”** The player should finish able to answer with a particular observation, an uncertainty and a consequence for their model.
 
+**[Play The Unknown Universe](https://ph7klw76.github.io/physcis_game/)** to see an example of the kind of campaign this skill and prompt can create. In the first mission, an unfamiliar gravitational pull makes a beacon approach uncertain. The player chooses measurements, tests rival laws and forecasts what the ship will encounter. Use that pattern for a new story grounded in the requested topic.
+
 ## Set the scope
 
 - Use the requested topic, level, outcomes, source material, language, device, time and existing project. If the topic is missing from both the request and the project, ask for it. For a broad topic, choose one consequential puzzle, name the choice and proceed.

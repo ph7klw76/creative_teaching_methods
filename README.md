@@ -34,6 +34,10 @@ Select a resource title for the original material or the last column for a short
 
 **[Download the complete skill (ZIP)](https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game.zip)** · [Read SKILL.md](.agents/skills/physics-discovery-game/SKILL.md) · [Copy the master prompt](docs/physics-discovery-game/master-prompt.txt) · [Customise the prompt](https://ph7klw76.github.io/creative_teaching_methods/#physics-discovery-game)
 
+**[Play The Unknown Universe ↗](https://ph7klw76.github.io/physcis_game/)** to see what you can create with this skill and master prompt. As the flight scientist on a rescue mission, you test rival laws across ten universes. Start with Universe 01 and decide what to measure before the ship approaches a beacon.
+
+To use the same format, open the [prompt builder](https://ph7klw76.github.io/creative_teaching_methods/#physics-discovery-game), select **Use the example’s format** and enter your topic. This selects ten missions with cinematic briefings. You can also start with one investigation.
+
 Extract the folder into `.agents/skills/` in your project. Open the project in Codex and try this request, or use the full master prompt above with a different topic.
 
 ```text
@@ -43,7 +47,7 @@ Ask what would rule out their favourite explanation. Change the room temperature
 for the final forecast. Include a separate instructor key and a tested local preview.
 ```
 
-Try [The late signal](https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game/play.html) for a three-minute introduction or [The colour cue](https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game/cooling.html) for the cooling investigation. The [teaching notes](docs/physics-discovery-game/guide.md) include answers and a rubric. [The Unknown Universe](https://ph7klw76.github.io/physcis_game/) shows the approach across ten connected missions.
+Try [The late signal](https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game/play.html) for a three-minute introduction or [The colour cue](https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game/cooling.html) for the cooling investigation. The [teaching notes](docs/physics-discovery-game/guide.md) include answers and a rubric.
 
 ### Simulations
 

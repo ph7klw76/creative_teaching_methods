@@ -2,6 +2,8 @@
 
 [Customise the master prompt](https://ph7klw76.github.io/creative_teaching_methods/#physics-discovery-game) · [Download the skill](https://ph7klw76.github.io/creative_teaching_methods/physics-discovery-game.zip) · [Read SKILL.md](../../.agents/skills/physics-discovery-game/SKILL.md) · [Master prompt](master-prompt.txt)
 
+**[Play the featured example · The Unknown Universe](https://ph7klw76.github.io/physcis_game/)**. See how a rescue story gives students a reason to test a physical law. In Universe 01, ask pairs to choose a measurement that could rule out their preferred explanation before the ship approaches the beacon. To plan a campaign on your topic, select **Use the example’s format** in the builder. This sets ten missions and cinematic briefings while keeping your topic and teaching notes.
+
 **Start with a decision.** Two plausible models explain the first reading. Give each group just enough time to choose a test and ask, “What could you see that would convince you to give up your favourite explanation?” Record their answers before they take the measurement.
 
 | Try it | Decision | Time to allow |

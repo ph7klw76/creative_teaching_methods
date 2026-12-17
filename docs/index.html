@@ -9,9 +9,9 @@
   <meta property="og:description" content="A practical teaching library for university physics educators.">
   <meta property="og:image" content="https://ph7klw76.github.io/creative_teaching_methods/physics.webp">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css?v=discovery1">
-  <script defer src="resources.js?v=discovery1"></script>
-  <script defer src="physics-discovery-game/builder.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=discovery2">
+  <script defer src="resources.js?v=discovery2"></script>
+  <script defer src="physics-discovery-game/builder.js?v=3"></script>
   <script defer src="app.js?v=discovery1"></script>
   <script defer src="stars.js"></script>
 </head>
@@ -67,6 +67,15 @@
     <div id="detail"></div>
   </dialog>
   <template id="discovery-builder">
+    <a class="campaign-example" href="https://ph7klw76.github.io/physcis_game/" target="_blank" rel="noopener">
+      <img src="physics-discovery-game/unknown-universe.jpg" alt="">
+      <span class="campaign-copy">
+        <span class="campaign-label">Featured example · 10 missions</span>
+        <strong>The Unknown Universe</strong>
+        <span>Two laws fit the readings. Which experiment will tell the captain whether it’s safe to approach the beacon?</span>
+        <span class="campaign-play">Play the game ↗</span>
+      </span>
+    </a>
     <div class="game-kit">
       <a class="button primary" href="physics-discovery-game.zip" download>Download skill (ZIP) ↓</a>
       <a href="https://github.com/ph7klw76/creative_teaching_methods/blob/main/.agents/skills/physics-discovery-game/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -82,6 +91,7 @@
     </details>
     <div class="game-brief">
       <h3>Make a master prompt</h3>
+      <button type="button" class="campaign-settings">Use the example’s format · 10 missions with films</button>
       <label>Physics topic<input name="topic" placeholder="e.g. Diffraction through a single slit" required autocomplete="off"></label>
       <div class="game-presets" role="group" aria-label="Example topics">
         <button type="button">Pendulum clocks</button>
@@ -98,12 +108,12 @@
             <option value="">One investigation</option>
             <option value="Make a short 5-minute challenge with one controlled comparison and one blind forecast.">5-minute challenge</option>
             <option value="Build three connected missions with progressively less guidance.">Three linked missions</option>
-            <option value="Build a ten-mission campaign like The Unknown Universe. Vary the scientific decision in each mission. Include research goals, adaptive practice, progress tracking, achievements for good reasoning and an optional rival using the same evidence and budget.">Ten-mission campaign</option>
+            <option data-campaign value="Build a ten-mission campaign like The Unknown Universe. Vary the scientific decision in each mission. Include research goals, adaptive practice, progress tracking, achievements for good reasoning and an optional rival using the same evidence and budget.">Ten-mission campaign</option>
           </select></label>
           <label>Story format<select name="media">
             <option value="">Text and interactive visuals</option>
             <option value="Stage the incident inside the simulation with a skippable briefing, a success scene and a recovery scene. Include equivalent text.">In-game scenes</option>
-            <option value="Produce original cinematic video with an opening, a distinct briefing and two outcome clips per mission, each shorter than 120 seconds. Launch the matching briefing on entry. Supply captions, transcripts, skip and replay controls and a text fallback. Verify every clip and disclose any unrendered media.">Cinematic campaign</option>
+            <option data-campaign value="Produce original cinematic video with an opening, a distinct briefing and two outcome clips per mission, each shorter than 120 seconds. Launch the matching briefing on entry. Supply captions, transcripts, skip and replay controls and a text fallback. Verify every clip and disclose any unrendered media.">Cinematic campaign</option>
           </select></label>
           <label>Story, prerequisites or other constraints<textarea rows="2" name="notes" placeholder="Optional setting, course materials, devices or tools"></textarea></label>
         </div>

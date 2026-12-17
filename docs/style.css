@@ -122,6 +122,27 @@ small { color:var(--muted); display:block }
 output { display:block; margin-top:14px; font-size:22px; color:var(--blue); font-weight:600 }
 .picker .actions { margin-top:12px }
 .picker button:disabled { opacity:.5; cursor:default }
+.campaign-example {
+  display:block; position:relative; isolation:isolate; overflow:hidden; border-radius:13px;
+  margin-top:18px; color:#fff; background:#071930;
+}
+.campaign-example img {
+  position:absolute; inset:0 0 0 auto; width:48%; height:100%; object-fit:cover; object-position:56%;
+  mask-image:linear-gradient(to right,transparent,#000 42%); z-index:-1;
+}
+.campaign-copy { display:grid; width:63%; padding:20px 0 18px 20px; gap:6px; font-size:15px; line-height:1.4 }
+.campaign-label { color:#a4e7fb; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px }
+.campaign-copy strong { font:normal 28px/1.15 var(--serif); letter-spacing:-.03em }
+.campaign-play { margin-top:4px; font-weight:650; color:#bce6ff }
+.campaign-example:hover { color:white }
+.campaign-example:is(:hover,:focus-visible) .campaign-play { color:white; text-decoration:underline; text-underline-offset:4px }
+.campaign-settings { color:var(--blue); border:0; padding:0; min-height:36px; font-size:14px; text-align:left; margin:-7px 0 10px }
+.campaign-settings:hover { text-decoration:underline }
+@media (max-width:560px) {
+  .campaign-example img { width:100%; height:122px; position:static; display:block; object-position:50% 36%; mask-image:none }
+  .campaign-copy { width:100%; padding:15px }
+  .campaign-copy strong { font-size:25px }
+}
 .game-kit,.game-presets,.game-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 15px }
 .game-kit { margin:20px 0 10px; font-size:14px }
 #detail .game-kit a { font-weight:600; margin:0 }

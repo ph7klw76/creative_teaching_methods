@@ -88,7 +88,22 @@ async function builder(page) {
   await page.locator('.discovery-shortcut').click();
   await page.locator('#detail-title').waitFor();
   assert.match(await page.title(), /discovery game/);
+  const campaign = 'https://ph7klw76.github.io/physcis_game/';
+  const example = page.locator('.campaign-example');
+  assert.equal(await example.getAttribute('href'), campaign);
+  assert.match(await example.innerText(), /The Unknown Universe/);
+  assert.ok(await example.locator('img').evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+  if (process.env.SITE_URL) {
+    const [game] = await Promise.all([page.waitForEvent('popup'), example.click()]);
+    await game.waitForLoadState('domcontentloaded');
+    assert.equal(game.url(), campaign);
+    assert.equal(await game.title(), 'The Unknown Universe');
+    await game.locator('#root button').first().waitFor({ state: 'attached', timeout: 15000 });
+    await game.close();
+    console.log('PASS · featured link launches The Unknown Universe in a separate tab');
+  }
   const preview = page.locator('.game-preview textarea');
+  assert.ok((await preview.inputValue()).includes(campaign));
   assert.equal(await preview.inputValue(), canonical('master-prompt.txt'));
   await page.locator('[data-copy]').click();
   assert.equal(await page.evaluate(() => document.activeElement.name), 'topic');
@@ -100,7 +115,17 @@ async function builder(page) {
   );
   await shot(page, 'builder');
   await scan(page);
-  await page.locator('.game-options summary').click();
+  await page.locator('.campaign-settings').click();
+  assert.ok(await page.locator('.game-options').evaluate(el => el.open));
+  const campaignText = await preview.inputValue();
+  for (const phrase of ['Quantum tunnelling', 'ten-mission', '120 seconds', campaign])
+    assert.ok(campaignText.includes(phrase), phrase);
+  assert.ok(!campaignText.includes('30-minute'));
+  await page.setViewportSize({ width: 390, height: 830 });
+  await example.scrollIntoViewIfNeeded();
+  await fit(page);
+  await shot(page, 'featured-390');
+  await page.setViewportSize({ width: 1360, height: 970 });
   const topic = 'Optics · λ, $& and <slits>';
   await page.locator('[name=topic]').fill(topic);
   await page.locator('[name=time]').fill('45 minutes');

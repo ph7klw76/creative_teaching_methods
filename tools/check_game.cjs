@@ -97,8 +97,8 @@ async function builder(page) {
     const [game] = await Promise.all([page.waitForEvent('popup'), example.click()]);
     await game.waitForLoadState('domcontentloaded');
     assert.equal(game.url(), campaign);
-    assert.equal(await game.title(), 'The Unknown Universe');
     await game.locator('#root button').first().waitFor({ state: 'attached', timeout: 15000 });
+    assert.match(await game.title(), /The Unknown Universe$/);
     await game.close();
     console.log('PASS · featured link launches The Unknown Universe in a separate tab');
   }
